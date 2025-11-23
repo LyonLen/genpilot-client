@@ -1,41 +1,78 @@
 <template>
   <div class="mainpage-container">
-    <transition name="fade" mode="out-in">
-      <h2 class="page-title">学术搜索</h2>
-    </transition>
-    
-    <transition name="zoom" mode="out-in">
-      <el-card shadow="hover" class="search-card">
-        <div class="search-container">
-          <div class="search-header">
-            <h3>专业学术信息检索</h3>
-            <p>深入检索管理学术知识资源，助力您的研究探索和学术创新发展</p>
+    <div class="search-container">
+      <div class="search-header">
+        <h1 class="search-title">学术搜索</h1>
+        <p>请输入您想要搜索的学术关键词或问题，我将为您查找相关的学术文献和研究成果。</p>
+      </div>
+      <!-- 搜索标签页 -->
+      <el-tabs v-model="activeTab" class="search-tabs">
+        <el-tab-pane label="简单搜索" name="simple">
+          <div class="chat-interface">
+            <div class="chat-input-wrapper">
+              <el-input
+                v-model="searchQuery"
+                placeholder="请输入您的问题..."
+                class="chat-input"
+                @keyup.enter="handleSearch"
+                type="textarea"
+                :rows="3"
+              >
+              </el-input>
+              <div class="controls-container">
+                <div class="model-selection">
+                  <el-select v-model="selectedModel" class="model-select">
+                    <el-option label="DeepSeek-V3" value="deepseek-v3" />
+                    <el-option label="GPT-4" value="gpt-4" />
+                    <el-option label="Claude 3" value="claude-3" />
+                  </el-select>
+                </div>
+                <el-button type="primary" @click="handleSearch" class="search-btn">
+                  <el-icon><Position /></el-icon>
+                  <span>发送</span>
+                </el-button>
+              </div>
+            </div>
           </div>
-          <div class="search-input-wrapper">
-            <el-input
-              v-model="searchQuery"
-              placeholder="请输入搜索关键词"
-              prefix-icon="el-icon-search"
-              class="search-input"
-              @keyup.enter="handleSearch"
-            >
-              <template #append>
-                <el-button type="primary" @click="handleSearch">搜索</el-button>
-              </template>
-            </el-input>
+        </el-tab-pane>
+        <el-tab-pane label="学术搜索" name="academic">
+          <div class="chat-interface">
+            <div class="chat-input-wrapper">
+              <el-input
+                v-model="searchQuery"
+                placeholder="请输入学术关键词或问题..."
+                class="chat-input"
+                @keyup.enter="handleSearch"
+                type="textarea"
+                :rows="3"
+              >
+              </el-input>
+              <div class="controls-container">
+                 <div class="deep-search-switch">
+                  <el-switch
+                    v-model="isDeepSearch"
+                    active-text="深度搜索"
+                    inactive-text=""
+                    style="--el-switch-on-color: #409eff"
+                  />
+                </div>
+                <div class="model-selection">
+                  <el-select v-model="selectedModel" class="model-select">
+                    <el-option label="DeepSeek-V3" value="deepseek-v3" />
+                    <el-option label="GPT-4" value="gpt-4" />
+                    <el-option label="Claude 3" value="claude-3" />
+                  </el-select>
+                </div>
+                <el-button type="primary" @click="handleSearch" class="search-btn">
+                  <el-icon><Position /></el-icon>
+                  <span>发送</span>
+                </el-button>
+              </div>
+            </div>
           </div>
-          <div class="search-tags">
-            <el-tag 
-              effect="plain" 
-              @click="() => handleSearch(tag)" 
-              v-for="tag in popularTags" 
-              :key="tag"
-              class="tag-item"
-            >{{ tag }}</el-tag>
-          </div>
-        </div>
-      </el-card>
-    </transition>
+        </el-tab-pane>
+      </el-tabs>
+    </div>
     
     <div class="main-content">
       <div class="content-left">
@@ -54,10 +91,13 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import ArticlesList from '../../components/mainpage/ArticlesList.vue'
+import { Position } from '@element-plus/icons-vue'
 
 const mainContentVisible = ref(true)
 const isMobile = ref(false)
 const visibleItems = ref(5)
+const activeTab = ref('simple') // 'simple', 'academic'
+const isDeepSearch = ref(false) // 是否开启深度搜索
 
 const handleResize = () => {
   isMobile.value = window.innerWidth < 768
@@ -100,9 +140,9 @@ onBeforeUnmount(() => {
 })
 
 const searchQuery = ref('')
-const popularTags = ['perovskite', 'silicon tandem cells', 'machine learning', 'carbon nanotubes', 'quantum computing']
+const selectedModel = ref('deepseek-v3') // 默认选择DeepSeek-V3模型
 
-let searchTimer: number | null = null
+// 处理搜索
 const handleSearch = (tag?: string) => {
   if (tag) {
     searchQuery.value = tag
@@ -110,92 +150,248 @@ const handleSearch = (tag?: string) => {
   
   if (!searchQuery.value.trim()) return
   
-  if (searchTimer) {
-    clearTimeout(searchTimer)
-  }
-  
-  searchTimer = window.setTimeout(() => {
-    console.log('搜索关键词:', searchQuery.value)
-  }, 300)
+  console.log('搜索信息:', {
+    query: searchQuery.value,
+    type: activeTab.value,
+    model: selectedModel.value
+  })
 }
 </script>
 
 <style scoped>
 .mainpage-container {
-  padding: 20px;
+  padding: 0;
   animation: pageLoad 0.6s ease-out;
   width: 100%;
   max-width: none;
   box-sizing: border-box;
-}
-
-.page-title {
-  margin: 0 0 20px 0;
-  font-size: clamp(24px, 4vw, 32px);
-  font-weight: 600;
-  color: #2a3042;
-  text-align: center;
+  margin: 0;
+  background-color: #f5f7fa;
 }
 
 .search-card {
-  margin-bottom: 24px;
-  transition: box-shadow 0.3s ease;
-}
-
-.search-card:hover {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 0;
+  background-color: #f5f7fa;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
 
 .search-container {
-  padding: 20px;
+  padding: 30px 20px;
   text-align: center;
+  background-color: #f5f7fa;
+  width: 50%;
+  margin: 0 auto;
 }
 
 .search-header {
   margin-bottom: 20px;
 }
 
-.search-header h3 {
+.search-title {
   margin: 0 0 8px 0;
-  font-size: clamp(18px, 3vw, 22px);
-  font-weight: 500;
-  color: #2a3042;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
 }
 
 .search-header p {
   margin: 0;
-  color: #606266;
-  font-size: clamp(14px, 1.5vw, 16px);
+  color: #666;
+  font-size: 16px;
   max-width: 800px;
   margin: 0 auto;
 }
 
 .search-input-wrapper {
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 .search-input {
   width: 100%;
-  max-width: 700px;
+  max-width: none;
   margin: 0 auto;
-  transition: width 0.3s ease;
 }
 
-.search-tags {
+/* 搜索类型切换样式 */
+.search-type-switch {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+  align-items: center;
 }
 
-.tag-item {
+.search-type-switch .el-radio-group {
+  display: flex;
+}
+
+.search-type-switch .el-radio-button__inner {
+  padding: 0 12px;
+  height: 32px;
+  line-height: 30px;
+  font-size: 13px;
+}
+
+/* 控制容器样式 - 将模型选择器和发送按钮放在同一行并靠右 */
+.controls-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+/* 模型选择样式 */
+.model-selection {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background-color: transparent;
+  border-right: none;
+}
+
+.model-label {
+  font-size: 14px;
+  color: #606266;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.model-select {
+  width: 130px;
+  --el-select-input-height: 32px;
+}
+
+/* 输入组基础样式 - 创建统一的AI聊天框外观 */
+.chat-input :deep(.el-input-group) {
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
-  cursor: pointer;
 }
 
-.tag-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.chat-input :deep(.el-input-group:hover) {
+  border-color: #409eff;
+  box-shadow: 0 2px 12px rgba(64, 158, 255, 0.15);
+}
+
+/* 调整prepend插槽样式 - 模型选择区域 */
+:deep(.el-input-group__prepend) {
+  background-color: #fafafa;
+  border-right: 1px solid #dcdfe6;
+  border-radius: 0;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  min-width: 180px;
+  height: auto;
+}
+
+/* 调整append插槽样式 - 发送按钮区域 */
+:deep(.el-input-group__append) {
+  background-color: #fff;
+  border-left: 1px solid #dcdfe6;
+  border-radius: 0;
+  padding: 0;
+  height: auto;
+}
+
+/* 确保textarea高度适当 */
+.chat-input :deep(.el-textarea__inner) {
+  min-height: 90px;
+  resize: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.chat-input :deep(.el-textarea__inner:focus) {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  :deep(.el-input-group__prepend) {
+    min-width: 150px;
+    padding: 6px 8px;
+  }
+  
+  .model-selection {
+    padding: 0;
+  }
+  
+  .model-label {
+    font-size: 12px;
+    margin-right: 4px;
+  }
+  
+  .model-select {
+    width: 90px;
+  }
+}
+
+/* 按钮样式 */
+.favorite-btn {
+  margin-right: 5px;
+  color: #909399;
+  padding: 0 8px;
+}
+
+.favorite-btn.favorite-active {
+  color: #e6a23c;
+}
+
+:deep(.el-button) {
+  padding: 0 8px;
+}
+
+/* 发送按钮样式优化 */
+:deep(.el-input-group__append .el-button) {
+  margin-right: 0;
+  height: auto;
+  padding: 12px 16px;
+  border-radius: 0;
+  background-color: transparent;
+  color: #409eff;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+:deep(.el-input-group__append .el-button:hover) {
+  background-color: #ecf5ff;
+  color: #66b1ff;
+}
+
+:deep(.el-input-group__append .el-button.is-primary) {
+  background-color: #409eff;
+  color: #fff;
+}
+
+:deep(.el-input-group__append .el-button.is-primary:hover) {
+  background-color: #66b1ff;
+}
+
+/* 模型选择器样式优化 */
+.model-select :deep(.el-select__wrapper) {
+  box-shadow: none;
+  border-color: #e4e7ed;
+}
+
+.model-select :deep(.el-select__wrapper:hover) {
+  border-color: #c0c4cc;
+}
+
+.model-select :deep(.el-select__wrapper.is-focus) {
+  border-color: #409eff;
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+}
+
+/* 调整整个输入组的样式 */
+:deep(.el-input-group) {
+  border-radius: 4px;
+  overflow: hidden;
 }
 
 .mainpage-cards {
@@ -323,10 +519,13 @@ const handleSearch = (tag?: string) => {
 .article-card {
   flex: 1;
   transition: all 0.3s ease;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .article-card:hover {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .content-right {
@@ -350,6 +549,7 @@ const handleSearch = (tag?: string) => {
 @media (max-width: 992px) {
   .mainpage-container {
     padding: 16px;
+    width: 70%;
   }
   
   .content-right {
@@ -373,7 +573,8 @@ const handleSearch = (tag?: string) => {
 
 @media (max-width: 768px) {
   .mainpage-container {
-    padding: 12px 8px;
+    padding: 0;
+    width: 90%;
   }
   
   .page-title {
@@ -381,11 +582,11 @@ const handleSearch = (tag?: string) => {
   }
   
   .search-card {
-    margin-bottom: 16px;
+    margin-bottom: 0;
   }
   
   .search-container {
-    padding: 16px 12px;
+    padding: 20px 12px;
   }
   
   .search-header {
@@ -415,6 +616,7 @@ const handleSearch = (tag?: string) => {
 @media (max-width: 480px) {
   .mainpage-container {
     padding: 8px 6px;
+    width: 100%;
   }
   
   .search-tags {
@@ -452,8 +654,8 @@ const handleSearch = (tag?: string) => {
 }
 
 .el-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transform: none;
+  box-shadow: none;
 }
 
 @keyframes pulse {

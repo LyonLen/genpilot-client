@@ -88,7 +88,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import Sidebar from './Sidebar.vue'
-import { Menu, UserFilled, Setting, HelpFilled, SwitchButton, ArrowDown } from '@element-plus/icons-vue'
+import { Menu, UserFilled, Setting, HelpFilled, SwitchButton } from '@element-plus/icons-vue'
 
 // 路由跳转
 const router = useRouter()
