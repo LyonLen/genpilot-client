@@ -1,12 +1,23 @@
 <template>
   <div class="articles-list-container">
+
     <div class="list-header">
-      <h3>{{ title }}</h3>
-      <el-button type="text" size="small" @click="loadMore" :loading="loading">
-        查看更多
-        <el-icon><arrow-right /></el-icon>
-      </el-button>
+      <div class="list-tabs">
+      <el-tabs v-model="activeTab" class="article-tabs" @tab-click="onTabClick">
+          <el-tab-pane label="推荐" name="recommended">
+            <template #label>
+              <span class="tab-label">推荐</span>
+            </template>
+          </el-tab-pane>
+          <el-tab-pane label="订阅" name="subscribed">
+            <template #label>
+              <span class="tab-label">订阅</span>
+            </template>
+          </el-tab-pane>
+        </el-tabs>
+      </div>
     </div>
+
     <el-empty v-if="articleList.length === 0 && !loading" description="暂无研究进展" :image-size="100" />
     <div v-else class="article-list">
       <el-card v-for="item in displayList" :key="item.id" class="article-item" :shadow="'hover'">
@@ -107,27 +118,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue';
-import { ElMessage } from 'element-plus';
-import { Document, ArrowRight, Star, Share, Picture } from '@element-plus/icons-vue';
-
-// 定义研究进展项类型
-interface ArticleItem {
-  id: string | number;
-  title: string;
-  authors: string[];
-  abstract: string;
-  publishDate: string;
-  journal?: string;
-  publisher?: string;
-  type: string;
-  citations: number;
-  isFavorite: boolean;
-  doi?: string;
-  keywords?: string[];
-  imageUrl?: boolean | string;
-  is_oa?: boolean;
-}
+import { onMounted, watch, computed } from 'vue';
+import { Document, Star, Share, Picture } from '@element-plus/icons-vue';
+import { useArticleStore, type ArticleItem } from '../../stores/articleStore';
 
 // Props定义
 const props = defineProps<{
@@ -136,189 +129,49 @@ const props = defineProps<{
   pageSize?: number;
 }>();
 
-// 响应式数据
-const title = ref(props.title || '最近研究进展');
-const loading = ref(false);
-const currentPage = ref(1);
-const pageSize = ref(props.pageSize || 5);
-// 展开状态的项目ID集合
-const expandedItems = ref<Record<string, boolean>>({});
+// 获取文章store
+const articleStore = useArticleStore();
 
-// 模拟研究进展数据
-const mockArticleData: ArticleItem[] = [
-  {
-    id: 1,
-    title: 'Flexible perovskite/silicon tandem solar cells with 33.6% efficiency',
-    authors: ['Shibo Wang', 'Weitong Li', 'Hao Yu', 'Stefan De Wolf', 'Xinhao Kong', 'Jiacheng Zhang'],
-    abstract: 'Flexible solar cells have a transformative potential for niche applications, yet fundamental challenges remain in their development. Here, we demonstrate flexible perovskite/silicon tandem solar cells with a dual buffer layer that significantly improves mechanical stability and power conversion efficiency.',
-    publishDate: '2024-11-10',
-    journal: 'Nature',
-    type: '期刊论文',
-    citations: 45,
-    isFavorite: false,
-    doi: '10.1038/s41586-024-08256-4',
-    keywords: ['perovskite/silicon tandem solar cells', '33.6% efficiency', 'flexible'],
-    imageUrl: "https://img55.ddimg.cn/251840369465335.jpg",
-    is_oa: true
-  },
-  {
-    id: 2,
-    title: 'Advances in large language models for scientific article',
-    authors: ['Zhen Liu', 'Ming Chen', 'Wei Zhang', 'Jing Li'],
-    abstract: 'This paper reviews recent advances in large language models (LLMs) and their applications in scientific article. We discuss how LLMs are transforming literature reviews, experiment design, data analysis, and hypothesis generation across various scientific disciplines.',
-    publishDate: '2024-11-08',
-    journal: 'Science',
-    type: '综述',
-    citations: 127,
-    isFavorite: true,
-    doi: '10.1126/science.abc1234',
-    keywords: ['large language models', 'scientific article', 'AI applications'],
-    imageUrl: true,
-    is_oa: false
-  },
-  {
-    id: 3,
-    title: 'Quantum computing approaches to climate modeling',
-    authors: ['Alex Johnson', 'Emma Thompson', 'David Lee', 'Sarah Martinez'],
-    abstract: 'Climate modeling requires enormous computational resources to simulate complex atmospheric and oceanic processes. This study explores how quantum computing algorithms could potentially accelerate climate simulations and improve prediction accuracy for extreme weather events.',
-    publishDate: '2024-11-05',
-    publisher: 'arXiv',
-    type: '预印本',
-    citations: 8,
-    isFavorite: false,
-    doi: '10.48550/arXiv.2411.03215',
-    keywords: ['quantum computing', 'climate modeling', 'computational efficiency'],
-    is_oa: true
-  },
-  {
-    id: 4,
-    title: 'CRISPR-Cas9 gene editing for treatment of rare genetic disorders',
-    authors: ['Michael Brown', 'Jennifer Wu', 'Robert Chen', 'Lisa Garcia'],
-    abstract: 'Recent clinical trials demonstrate the potential of CRISPR-Cas9 gene editing for treating rare genetic disorders. This article summarizes the latest breakthroughs, ethical considerations, and future directions for gene therapy using precision genome editing technologies.',
-    publishDate: '2024-11-01',
-    journal: 'Cell',
-    type: '期刊论文',
-    citations: 63,
-    isFavorite: false,
-    doi: '10.1016/j.cell.2024.10.032',
-    keywords: ['CRISPR-Cas9', 'gene editing', 'rare genetic disorders'],
-    is_oa: true
-  },
-  {
-    id: 5,
-    title: 'Sustainable materials for next-generation batteries',
-    authors: ['Olivia Kim', 'Thomas Wright', 'Nadia Patel', 'Carlos Rodriguez'],
-    abstract: 'The development of sustainable battery technologies is critical for the transition to renewable energy. This article introduces novel eco-friendly materials that offer improved energy density, longer cycle life, and reduced environmental impact compared to conventional battery technologies.',
-    publishDate: '2024-10-28',
-    journal: 'Advanced Materials',
-    type: '期刊论文',
-    citations: 24,
-    isFavorite: true,
-    doi: '10.1002/adma.202403492',
-    keywords: ['sustainable materials', 'battery technology', 'energy density']
-  },
-  {
-    id: 6,
-    title: 'Artificial intelligence in drug discovery: Current challenges and future prospects',
-    authors: ['James Wilson', 'Sophia Zhang', 'Ahmed Hassan', 'Emily Clark'],
-    abstract: 'Artificial intelligence is revolutionizing the drug discovery process by accelerating target identification, lead optimization, and clinical trial design. This perspective discusses current limitations and future opportunities for AI-driven pharmaceutical article.',
-    publishDate: '2024-10-25',
-    journal: 'Nature Reviews Drug Discovery',
-    type: '综述',
-    citations: 89,
-    isFavorite: false,
-    doi: '10.1038/s41573-024-00671-z',
-    keywords: ['artificial intelligence', 'drug discovery', 'pharmaceutical article']
-  }
-];
+// 从store中解构方法
+const { 
+  handleTabChange,
+  handlePageChange,
+  toggleFavorite,
+  toggleAbstractExpand,
+  getJournalClass,
+  formatDate,
+  truncateText,
+  openPdfReading
+} = articleStore;
 
-// 研究进展列表数据
-const articleList = ref<ArticleItem[]>(props.data || mockArticleData);
+// 使用store的响应式数据，不进行解构以保持响应性
+const loading = computed(() => articleStore.loading);
+const activeTab = computed(() => articleStore.activeTab);
+const currentPage = computed(() => articleStore.currentPage);
+const pageSize = computed(() => articleStore.pageSize);
+const expandedItems = computed(() => articleStore.expandedItems);
+const articleList = computed(() => articleStore.articleList);
+const displayList = computed(() => articleStore.displayList);
 
-// 显示的列表（分页）
-const displayList = computed(() => {
-  const startIndex = (currentPage.value - 1) * pageSize.value;
-  const endIndex = startIndex + pageSize.value;
-  return articleList.value.slice(startIndex, endIndex);
-});
-
-// 格式化日期
-const formatDate = (dateString: string) => {
-  const date = new Date(dateString);
-  return new Intl.DateTimeFormat('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  }).format(date);
-};
-
-// 截断文本 - 增加显示长度
-const truncateText = (text: string | null | undefined, maxLength: number = 150): string => {
-  if (!text || text.length <= maxLength) {
-    return text || '';
-  }
-  return text.substring(0, maxLength) + '...';
-};
-
-// 切换收藏状态
-const toggleFavorite = (id: string | number) => {
-  const index = articleList.value.findIndex(item => item.id === id);
-  if (index !== -1 && articleList.value[index]) {
-    const item = articleList.value[index];
-    item.isFavorite = !item.isFavorite;
-    ElMessage.success(`${item.isFavorite ? '已收藏' : '已取消收藏'}`);
-  }
-};
-
-// 切换摘要展开状态
-const toggleAbstractExpand = (id: string | number) => {
-  const key = String(id);
-  expandedItems.value[key] = !(expandedItems.value[key] || false);
-};
-
-// 获取杂志对应的CSS类名
-const getJournalClass = (journalName: string) => {
-  if (!journalName) return '';
-  
-  const journalLower = journalName.toLowerCase();
-  if (journalLower.includes('nature')) return 'journal-nature';
-  if (journalLower.includes('science')) return 'journal-science';
-  if (journalLower.includes('cell')) return 'journal-cell';
-  if (journalLower.includes('arxiv')) return 'journal-arxiv';
-  
-  return '';
-};
-
-// 加载更多
-const loadMore = () => {
-  loading.value = true;
-  // 模拟API请求延迟
-  setTimeout(() => {
-    loading.value = false;
-    ElMessage.info('已加载最新研究进展');
-    // 实际应用中这里会从API获取更多数据
-  }, 1000);
-};
-
-// 处理分页变化
-const handlePageChange = (page: number) => {
-  currentPage.value = page;
-  // 实际应用中可以在这里触发数据加载
-};
-
-// 打开PDF阅读
-const openPdfReading = (id: string | number) => {
-  // 实际应用中这里会跳转到PDF阅读页面或打开PDF阅读器
-  ElMessage.info('打开PDF阅读器，论文ID: ' + id);
+// 处理标签点击事件
+const onTabClick = (tab: any) => {
+  handleTabChange(tab.paneName);
+  // 标签切换后重置为第一页
+  articleStore.currentPage = 1;
 };
 
 // 监听props变化
 watch(() => props.data, (newData) => {
-  if (newData) {
-    articleList.value = newData;
-    currentPage.value = 1;
-  }
+  // 无论newData是什么值都调用initializeArticles
+  // store内部会处理空数组或undefined的情况
+  articleStore.initializeArticles(newData);
 }, { deep: true });
+
+// 组件挂载时初始化数据
+onMounted(() => {
+  // 初始化文章数据
+  articleStore.initializeArticles(props.data);
+});
 </script>
 
 <style scoped>
@@ -336,6 +189,38 @@ watch(() => props.data, (newData) => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
+}
+
+/* 标签页样式 */
+.list-tabs {
+  flex: 1;
+}
+
+.article-tabs {
+  --el-tabs-active-color: #409eff;
+}
+
+.article-tabs .el-tabs__header {
+  margin-bottom: 0;
+}
+
+.article-tabs .el-tabs__nav {
+  border-bottom: none;
+}
+
+.article-tabs .el-tabs__nav-wrap::after {
+  background-color: transparent;
+}
+
+.article-tabs .el-tabs__active-bar {
+  background-color: #409eff;
+  height: 3px;
+}
+
+.tab-label {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0 8px;
 }
 
 .list-header h3 {
@@ -374,7 +259,7 @@ watch(() => props.data, (newData) => {
   top: 16px;
   right: 16px;
   display: flex;
-  gap: 8px;
+  gap: 4px;
   z-index: 10;
 }
 
@@ -634,10 +519,7 @@ watch(() => props.data, (newData) => {
     font-weight: 500;
   }
 
-.article-actions {
-  display: flex;
-  gap: 4px;
-}
+
 
 .pagination {
   display: flex;

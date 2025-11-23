@@ -1,11 +1,9 @@
 <template>
   <div class="mainpage-container">
-    <!-- 页面标题 -->
     <transition name="fade" mode="out-in">
       <h2 class="page-title">学术搜索</h2>
     </transition>
     
-    <!-- 学术搜索框 -->
     <transition name="zoom" mode="out-in">
       <el-card shadow="hover" class="search-card">
         <div class="search-container">
@@ -39,12 +37,8 @@
       </el-card>
     </transition>
     
-    <!-- 主要内容区域 -->
     <div class="main-content">
-      <!-- 左侧：研究进展和趋势 -->
       <div class="content-left">
-
-        <!-- 最近研究进展 -->
         <transition name="slide-right" mode="out-in" :delay="200">
           <keep-alive>
             <el-card v-if="mainContentVisible" shadow="hover" class="article-card">
@@ -53,40 +47,27 @@
           </keep-alive>
         </transition>
       </div>
-      
-      <!-- 右侧内容区域已移除 -->
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-// 直接导入组件以确保正确渲染
 import ArticlesList from '../../components/mainpage/ArticlesList.vue'
 
-// 简化组件显示逻辑
 const mainContentVisible = ref(true)
 const isMobile = ref(false)
-const visibleItems = ref(5) // 虚拟滚动中显示的项目数
+const visibleItems = ref(5)
 
-// 组件渲染优化已通过keep-alive实现
-
-
-
-// 监听窗口大小变化，优化移动设备性能
 const handleResize = () => {
   isMobile.value = window.innerWidth < 768
-  // 在移动设备上减少可见项目数
   visibleItems.value = isMobile.value ? 3 : 5
 }
 
-// 请求资源预加载
 const preloadResources = () => {
-  // 预加载关键字体和图片
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(() => {
-      // 预加载图标和图片
-      const criticalImages = ['/assets/logo.png'] // 根据实际情况添加
+      const criticalImages = ['/assets/logo.png']
       criticalImages.forEach(src => {
         const img = new Image()
         img.src = src
@@ -95,19 +76,14 @@ const preloadResources = () => {
   }
 }
 
-// 页面加载时的性能监控
 onMounted(() => {
-  // 初始化窗口状态
   handleResize()
   window.addEventListener('resize', handleResize, { passive: true })
   
-  // 预加载资源
   preloadResources()
   
-  // 直接设置组件可见性，确保立即渲染
   mainContentVisible.value = true
   
-  // 记录性能指标
   if (typeof window !== 'undefined' && window.performance) {
     const perfEntries = performance.getEntriesByType('navigation')
     if (perfEntries.length > 0) {
@@ -119,35 +95,27 @@ onMounted(() => {
   }
 })
 
-// 组件卸载时清理事件监听器
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
 })
 
-// 搜索相关 - 使用常量避免不必要的响应式处理
 const searchQuery = ref('')
-// 使用常量数组避免不必要的响应式
 const popularTags = ['perovskite', 'silicon tandem cells', 'machine learning', 'carbon nanotubes', 'quantum computing']
 
-// 防抖处理搜索函数
 let searchTimer: number | null = null
 const handleSearch = (tag?: string) => {
-  // 如果提供了标签，设置为搜索词
   if (tag) {
     searchQuery.value = tag
   }
   
   if (!searchQuery.value.trim()) return
   
-  // 清除之前的定时器
   if (searchTimer) {
     clearTimeout(searchTimer)
   }
   
-  // 防抖延迟执行搜索
   searchTimer = window.setTimeout(() => {
     console.log('搜索关键词:', searchQuery.value)
-    // 这里将实现搜索功能
   }, 300)
 }
 </script>
@@ -169,7 +137,6 @@ const handleSearch = (tag?: string) => {
   text-align: center;
 }
 
-/* 搜索卡片样式 */
 .search-card {
   margin-bottom: 24px;
   transition: box-shadow 0.3s ease;
@@ -231,7 +198,6 @@ const handleSearch = (tag?: string) => {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* 数据统计卡片样式 */
 .mainpage-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -247,7 +213,6 @@ const handleSearch = (tag?: string) => {
   transform: translateY(-4px);
 }
 
-/* 动画效果 */
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.5s ease;
@@ -325,14 +290,12 @@ const handleSearch = (tag?: string) => {
   }
 }
 
-/* 主内容区域 - 响应式设计 */
 .main-content {
   display: flex;
   width: 100%;
   transition: all 0.3s ease;
 }
 
-/* 左侧内容 */
 .content-left {
   display: flex;
   flex-direction: column;
@@ -366,14 +329,12 @@ const handleSearch = (tag?: string) => {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* 右侧内容 */
 .content-right {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* 响应式设计 */
 @media (max-width: 1200px) {
   .mainpage-cards {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -393,7 +354,6 @@ const handleSearch = (tag?: string) => {
   
   .content-right {
     order: -1;
-    /* 在中等屏幕上将右侧内容移到顶部 */
   }
   
   .search-input {
@@ -487,7 +447,6 @@ const handleSearch = (tag?: string) => {
   }
 }
 
-/* 卡片通用动画效果 */
 .el-card {
   transition: all 0.3s ease;
 }
@@ -497,7 +456,6 @@ const handleSearch = (tag?: string) => {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* 加载状态动画 */
 @keyframes pulse {
   0% {
     opacity: 1;
@@ -514,7 +472,6 @@ const handleSearch = (tag?: string) => {
   animation: pulse 1.5s ease-in-out infinite;
 }
 
-/* 工具类 */
 .text-center {
   text-align: center;
 }
@@ -547,7 +504,6 @@ const handleSearch = (tag?: string) => {
   color: #f56c6c;
 }
 
-/* 响应式设计 */
 @media (max-width: 1200px) {
   .main-content {
     grid-template-columns: 1fr;
