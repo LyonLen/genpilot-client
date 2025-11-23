@@ -17,8 +17,8 @@ const routes: Array<RouteRecordRaw> = [
     name: 'MainPage',
     component: MainPage,
     meta: {
-      title: '首页',
-      icon: 'HomeFilled',
+      title: '学术搜索',
+      icon: 'Search',
       keepAlive: true
     }
   },

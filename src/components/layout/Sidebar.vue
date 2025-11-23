@@ -3,39 +3,69 @@
     <!-- 系统Logo -->
     <div class="sidebar-logo">
       <h2 v-if="!collapsed">
-          <el-icon><Monitor /></el-icon>
+          <el-icon><Document /></el-icon>
           Genpilot
       </h2>
       <div v-else class="logo-icon">
-        <el-icon><Monitor /></el-icon>
+        <el-icon><Document /></el-icon>
       </div>
     </div>
     
-    <!-- 导航菜单 -->
-    <div class="custom-menu">
-      <router-link to="/mainpage" class="menu-item" :class="{ 'active': activeMenu === '/mainpage' }">
-        <div class="menu-content">
-          <div class="menu-title">
-            <el-icon><HomeFilled /></el-icon>
-            <span v-if="!collapsed">首页</span>
+    <!-- 功能菜单 -->
+    <div class="function-section">
+      <div class="custom-menu">
+        <router-link to="/mainpage" class="menu-item" :class="{ 'active': activeMenu === '/mainpage' }">
+          <div class="menu-content">
+            <div class="menu-title">
+              <el-icon><Search /></el-icon>
+              <span v-if="!collapsed">学术搜索</span>
+            </div>
+          </div>
+        </router-link>
+        <div class="menu-item">
+          <div class="menu-content">
+            <div class="menu-title">
+              <el-icon><Document /></el-icon>
+              <span v-if="!collapsed">智能阅读</span>
+            </div>
           </div>
         </div>
-      </router-link>
-    </div>
-    
-    <!-- 会话列表 -->
-    <div class="session-section">
-      <!-- 会话列表标题 -->
-      <div class="session-header">
-        <h3 v-if="!collapsed">
-          <el-icon><ChatLineRound /></el-icon>
-          AI 会话
-        </h3>
-        <div v-else class="session-icon">
-          <el-icon><ChatLineRound /></el-icon>
+        <div class="menu-item">
+          <div class="menu-content">
+            <div class="menu-title">
+              <el-icon><Check /></el-icon>
+              <span v-if="!collapsed">智能评审</span>
+            </div>
+          </div>
         </div>
       </div>
-      
+    </div>
+    
+    <!-- 知识库 -->
+    <div class="function-section">
+      <div class="function-header">知识库</div>
+      <div class="custom-menu">
+        <div class="menu-item">
+          <div class="menu-content">
+            <div class="menu-title">
+              <el-icon><Collection /></el-icon>
+              <span v-if="!collapsed">我的文献</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-content">
+            <div class="menu-title">
+              <el-icon><EditPen /></el-icon>
+              <span v-if="!collapsed">我的创作</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 会话列表 -->
+    <div class="session-section">
+      <div class="function-header">历史会话</div>
       <!-- 会话列表内容 -->
       <div class="session-list">
         <!-- 添加新会话按钮 -->
@@ -54,7 +84,7 @@
         >
           <div class="session-content">
             <div class="session-title" :title="session.title">
-              <el-icon><Message /></el-icon>
+              <el-icon><ChatLineRound /></el-icon>
               <span v-if="!collapsed">{{ session.title }}</span>
             </div>
             <div class="session-meta">
@@ -71,19 +101,13 @@
             </el-tooltip>
           </div>
         </div>
-        
-        <!-- 空状态 -->
-        <div v-if="sessions.length === 0" class="empty-sessions">
-          <el-icon><MessageBox /></el-icon>
-          <p v-if="!collapsed">暂无会话记录</p>
-        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { HomeFilled, Monitor, ChatLineRound, Message, Plus, Delete, MessageBox } from '@element-plus/icons-vue';
+import { ChatLineRound, Plus, Delete, Search, Document, Check, Collection, EditPen } from '@element-plus/icons-vue';
 import { computed, ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { sessionService, type Session } from '../../api';
@@ -231,10 +255,11 @@ onMounted(() => {
 <style scoped>
 .sidebar-container {
   height: 100%;
-  background-color: #2a3042;
+  background: linear-gradient(180deg, #1890ff 0%, #1677ff 100%);
   display: flex;
   flex-direction: column;
   transition: all 0.3s ease;
+  color: white;
 }
 
 /* 折叠状态样式 */
@@ -248,16 +273,16 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid #ebeef5;
   padding: 0 20px;
   transition: all 0.3s ease;
+  background-color: #096dd9;
 }
 
 .sidebar-logo h2 {
   margin: 0;
   font-size: 18px;
-  font-weight: 500;
-  color: #f7f8f9;
+  font-weight: 600;
+  color: #ffffff;
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -272,7 +297,7 @@ onMounted(() => {
 /* 导航菜单样式 */
 .custom-menu {
   width: 100%;
-  padding: 10px 0;
+  padding: 5px 0;
 }
 
 .menu-item {
@@ -281,20 +306,31 @@ onMounted(() => {
   padding: 12px 20px;
   cursor: pointer;
   transition: all 0.3s ease;
-  border-radius: 4px;
-  color: #bfcbd9;
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
+  position: relative;
 }
 
 .menu-item:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #e5e7eb;
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .menu-item.active {
-  background-color: #1e293b;
-  border-left: 3px solid #409eff;
-  color: #409eff;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.menu-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 0 2px 2px 0;
 }
 
 .menu-content {
@@ -305,9 +341,8 @@ onMounted(() => {
 .menu-title {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   color: inherit;
-  font-weight: 500;
   font-size: 14px;
 }
 
@@ -315,31 +350,47 @@ onMounted(() => {
   font-size: 18px;
 }
 
+/* 功能区域样式 */
+.function-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.function-header {
+  padding: 8px 20px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
 /* 会话区域样式 */
 .session-section {
-  border-top: 1px solid #ebeef5;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #2a3042;
-  max-height: 50%;
+  background-color: transparent;
+  overflow: hidden;
 }
 
 /* 会话列表标题样式 */
 .session-header {
-  height: 50px;
+  height: 40px;
   display: flex;
   align-items: center;
-  justify-content: center;
   padding: 0 20px;
   transition: all 0.3s ease;
-  color: #f7f8f9;
-  border-bottom: 1px solid #374151;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
 }
 
 .session-header h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -348,14 +399,14 @@ onMounted(() => {
 }
 
 .session-icon {
-  font-size: 18px;
+  font-size: 16px;
   color: #ffffff;
 }
 
 /* 会话列表样式 */
 .session-list {
   flex: 1;
-  padding: 10px;
+  padding: 5px 10px;
   overflow-y: auto;
 }
 
@@ -363,21 +414,20 @@ onMounted(() => {
 .add-session-btn {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
   padding: 10px;
   margin-bottom: 8px;
-  background-color: #374151;
-  border: 1px dashed #4b5563;
-  border-radius: 6px;
-  color: #e5e7eb;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.9);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .add-session-btn:hover {
-  background-color: #4b5563;
-  border-color: #6b7280;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 /* 会话项样式 */
@@ -386,22 +436,21 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 10px;
-  margin-bottom: 6px;
-  background-color: #374151;
-  border-radius: 6px;
+  margin-bottom: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
   cursor: pointer;
   transition: all 0.3s ease;
   position: relative;
 }
 
 .session-item:hover {
-  background-color: #4b5563;
-  transform: translateX(2px);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .session-item.active {
-  background-color: #1e293b;
-  border-left: 3px solid #409eff;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 }
 
 .session-content {
@@ -413,9 +462,8 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 4px;
-  color: #e5e7eb;
-  font-weight: 500;
+  margin-bottom: 2px;
+  color: rgba(255, 255, 255, 0.9);
   font-size: 14px;
 }
 
@@ -428,7 +476,7 @@ onMounted(() => {
 }
 
 .session-meta {
-  color: #9ca3af;
+  color: rgba(255, 255, 255, 0.6);
   font-size: 12px;
 }
 
@@ -444,7 +492,7 @@ onMounted(() => {
 }
 
 .delete-icon {
-  color: #9ca3af;
+  color: rgba(255, 255, 255, 0.6);
   cursor: pointer;
   font-size: 14px;
   padding: 4px;
@@ -453,8 +501,8 @@ onMounted(() => {
 }
 
 .delete-icon:hover {
-  color: #ef4444;
-  background-color: rgba(239, 68, 68, 0.1);
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* 空状态样式 */
@@ -464,7 +512,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   padding: 30px 10px;
-  color: #6b7280;
+  color: rgba(255, 255, 255, 0.5);
   text-align: center;
 }
 
@@ -485,7 +533,7 @@ onMounted(() => {
 }
 
 .sidebar-collapsed .menu-item {
-  padding: 10px 5px;
+  padding: 12px 5px;
   justify-content: center;
 }
 
@@ -500,9 +548,15 @@ onMounted(() => {
 
 .sidebar-collapsed .menu-title .el-icon {
   font-size: 18px;
-  color: #bfcbd9;
+  color: rgba(255, 255, 255, 0.9);
 }
 
+.sidebar-collapsed .menu-item.active::before {
+  width: 0;
+}
+
+.sidebar-collapsed .function-header,
+.sidebar-collapsed .session-header,
 .sidebar-collapsed .session-header h3 span,
 .sidebar-collapsed .add-session-btn span,
 .sidebar-collapsed .session-title span,
@@ -517,7 +571,8 @@ onMounted(() => {
 
 .sidebar-collapsed .session-item {
   justify-content: center;
-  padding: 8px 2px;
+  padding: 10px 2px;
+  margin-bottom: 4px;
 }
 
 .sidebar-collapsed .session-item .session-content {
@@ -530,26 +585,22 @@ onMounted(() => {
 }
 
 /* 滚动条样式 */
-.sidebar-menu::-webkit-scrollbar,
 .session-list::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 
-.sidebar-menu::-webkit-scrollbar-track,
 .session-list::-webkit-scrollbar-track {
-  background: rgba(156, 163, 175, 0.1);
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
 }
 
-.sidebar-menu::-webkit-scrollbar-thumb,
 .session-list::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.3);
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
 }
 
-.sidebar-menu::-webkit-scrollbar-thumb:hover,
 .session-list::-webkit-scrollbar-thumb:hover {
-  background: rgba(156, 163, 175, 0.5);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 /* 响应式调整 */
