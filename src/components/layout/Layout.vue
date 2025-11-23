@@ -21,12 +21,28 @@
           </div>
         </div>
         <div class="header-right">
+          <!-- 会员信息 -->
+          <div class="member-info">
+            <span class="member-level">免费版</span>
+            <el-button type="primary" size="small" class="upgrade-btn">升级</el-button>
+          </div>
+          
+          <!-- 中英文切换按钮 -->
+          <div class="language-switch" @click="toggleLanguage">
+            <div class="language-content" :class="{ 'en': currentLanguage === 'en' }">
+              <div class="switch-handle">{{ currentLanguage === 'en' ? 'EN' : '中' }}</div>
+            </div>
+          </div>
+          
           <el-dropdown>
             <span class="user-avatar">
               <el-avatar :size="36">
                 <el-icon><UserFilled /></el-icon>
               </el-avatar>
-              <span class="user-name">管理员</span>
+              <div class="user-info">
+                <span class="user-name">管理员</span>
+                <span class="user-title">高级研究员</span>
+              </div>
             </span>
             <template #dropdown>
               <el-dropdown-menu>
@@ -72,7 +88,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import Sidebar from './Sidebar.vue'
-import { Menu, UserFilled, Setting, HelpFilled, SwitchButton } from '@element-plus/icons-vue'
+import { Menu, UserFilled, Setting, HelpFilled, SwitchButton, ArrowDown } from '@element-plus/icons-vue'
 
 // 路由跳转
 const router = useRouter()
@@ -96,6 +112,18 @@ const toggleSidebar = () => {
   isSidebarCollapse.value = !isSidebarCollapse.value
   // 可以保存状态到本地存储，实现记住用户偏好
   localStorage.setItem('sidebarCollapse', String(isSidebarCollapse.value))
+}
+
+// 当前语言状态
+const currentLanguage = ref(localStorage.getItem('appLanguage') || 'zh')
+
+// 切换语言
+const toggleLanguage = () => {
+  const newLang = currentLanguage.value === 'zh' ? 'en' : 'zh'
+  currentLanguage.value = newLang
+  localStorage.setItem('appLanguage', newLang)
+  // 这里可以触发实际的语言切换逻辑
+  console.log(`切换到${newLang === 'zh' ? '中文' : '英文'}`)
 }
 
 // 监听窗口大小变化，在小屏幕自动折叠侧边栏
@@ -225,6 +253,117 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+/* 会员信息样式 */
+.member-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #d4d442;
+  border-radius: 2px;
+}
+
+.member-level {
+  font-size: 14px;
+  color: #000000;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+
+.upgrade-btn {
+  font-size: 12px;
+  padding: 4px 8px;
+  color: #000000;
+  background-color: #989804;
+  border-color: #c6c605;
+  margin-right: 8px;
+}
+
+/* 语言切换按钮样式 */
+.language-switch {
+  cursor: pointer;
+  user-select: none;
+}
+
+.language-content {
+  position: relative;
+  width: 60px;
+  height: 28px;
+  background-color: #d8d8d8;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  transition: background-color 0.3s ease;
+}
+
+.language-content.en {
+  background-color: #d8d8d8;
+}
+
+.zh-text,
+.en-text {
+  position: absolute;
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.zh-text {
+  left: 8px;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.en-text {
+  right: 8px;
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.language-content.en .zh-text {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.language-content.en .en-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.switch-handle {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background-color: rgb(21, 126, 212);
+  border-radius: 50%;
+  left: 3px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  color: #ffffff;
+}
+
+.language-content.en .switch-handle {
+  transform: translateX(32px);
+}
+
+/* 用户信息样式 */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.user-title {
+  font-size: 12px;
+  color: #909399;
 }
 
 .user-avatar {
