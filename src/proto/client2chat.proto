@@ -1,3 +1,9 @@
 syntax = "proto3";
 
-package genpilot;
+// 登录包
+message LoginReq {
+  uint64 user_id = 1; // 用户唯一标识
+}
+message LoginRsp {
+  uint32 ret = 1;
+}

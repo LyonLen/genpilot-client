@@ -2,10 +2,10 @@ import { defineStore } from "pinia";
 import { ElMessage } from "element-plus";
 import axios from "axios";
 import { API_ENDPOINTS, buildApiUrl } from "../config/apiConfig";
-import type { genpilot } from "../types/proto/static/bundle";
+import * as protoTypes from "../types/proto/static/bundle";
 
 // 默认用户数据（游客模式）
-const defaultGuestUser: genpilot.IUserDBInfo = {
+const defaultGuestUser: protoTypes.IUserDBInfo = {
   userId: 10001,
   baseInfo: {
     username: "游客用户",
@@ -18,13 +18,13 @@ export const useUserStore = defineStore("user", {
   state: () => ({
     loading: false,
     isAuthenticated: false,
-    currentUser: null as genpilot.IUserDBInfo | null,
+    currentUser: null as protoTypes.IUserDBInfo | null,
     isInitialized: false,
   }),
 
   getters: {
     // 获取当前用户（如果未登录则返回游客用户）
-    user(): genpilot.IUserDBInfo {
+    user(): protoTypes.IUserDBInfo {
       return this.currentUser || defaultGuestUser;
     },
 
@@ -82,23 +82,33 @@ export const useUserStore = defineStore("user", {
     },
 
     // 从本地存储获取用户信息
-    getUserFromStorage(): genpilot.IUserDBInfo | null {
+    getUserFromStorage(): protoTypes.IUserDBInfo | null {
       try {
         const storedUser = localStorage.getItem("currentUser");
         if (storedUser) {
           return JSON.parse(storedUser);
         } else {
           const loginUrl = buildApiUrl(API_ENDPOINTS.USER.LOGIN);
+          // 使用正确的字段名user_id，与proto文件定义一致
+          const req = { userId: 10001 } as protoTypes.ILoginReq;
+          // 创建并编码protobuf消息
+          const loginMessage = new protoTypes.LoginReq(req);
+          const reqBytes = protoTypes.LoginReq.encode(loginMessage).finish();
+          const realReqBytes = reqBytes.slice(0, reqBytes.byteLength);
+          console.log("realReqBytes ", realReqBytes);
           axios
-            .get(loginUrl, {
-              params: {
-                userid: "10001",
+            .post(loginUrl, realReqBytes, {
+              headers: {
+                "Content-Type": "application/x-protobuf",
+                Accept: "application/x-protobuf",
               },
+              responseType: "arraybuffer", // 设置响应类型为ArrayBuffer以正确处理二进制protobuf数据
             })
             .then((res) => {
-              if (res.data) {
-                console.log("get user from server ", JSON.stringify(res.data));
-              }
+              const loginRsp = protoTypes.LoginRsp.decode(
+                new Uint8Array(res.data as ArrayBuffer)
+              );
+              console.log("loginRsp ", loginRsp);
             });
         }
       } catch (error) {
@@ -108,7 +118,7 @@ export const useUserStore = defineStore("user", {
     },
 
     // 保存用户信息到本地存储
-    saveUserToStorage(user: genpilot.IUserDBInfo) {
+    saveUserToStorage(user: protoTypes.IUserDBInfo) {
       try {
         localStorage.setItem("currentUser", JSON.stringify(user));
       } catch (error) {
@@ -122,7 +132,7 @@ export const useUserStore = defineStore("user", {
       try {
         // TODO: 未来将通过API进行登录验证
         // 暂时使用模拟数据
-        const mockUser: genpilot.IUserDBInfo = {
+        const mockUser: protoTypes.IUserDBInfo = {
           userId: 10001,
           baseInfo: {
             username: "测试用户",
@@ -160,7 +170,7 @@ export const useUserStore = defineStore("user", {
     },
 
     // 更新用户信息
-    async updateUserInfo(updates: Partial<genpilot.IUserDBInfo>) {
+    async updateUserInfo(updates: Partial<protoTypes.IUserDBInfo>) {
       if (!this.currentUser) {
         ElMessage.warning("请先登录");
         return false;

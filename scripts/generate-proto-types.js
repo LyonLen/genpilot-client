@@ -36,12 +36,12 @@ async function generateTypeScriptTypes() {
 
         console.log(`Found proto files: ${protoFiles.join(', ')}`);
 
-        // 使用pbjs生成JavaScript模块
-        console.log('Generating JavaScript bundle...');
+        // 使用pbjs生成JavaScript模块（使用ES模块格式）
+        console.log('Generating JavaScript bundle (ES module format)...');
         await new Promise((resolve, reject) => {
             pbjs.main([
                 '-t', 'static-module',
-                '-w', 'commonjs',
+                '-w', 'es6',
                 '-o', bundlePath,
                 ...protoFiles
             ], (error) => {

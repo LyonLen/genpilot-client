@@ -1,7 +1,5 @@
 syntax = "proto3";
 
-package genpilot;
-
 message UserDBInfo {
   uint64 user_id = 1; // 用户唯一id
   UserBaseInfo base_info = 2; // 用户基础数据
