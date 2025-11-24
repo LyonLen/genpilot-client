@@ -7,6 +7,565 @@ const $Reader = $protobuf.Reader, $Writer = $protobuf.Writer, $util = $protobuf.
 // Exported root namespace
 const $root = $protobuf.roots["default"] || ($protobuf.roots["default"] = {});
 
+export const MsgReq = $root.MsgReq = (() => {
+
+    /**
+     * Properties of a MsgReq.
+     * @exports IMsgReq
+     * @interface IMsgReq
+     * @property {number|Long|null} [userId] MsgReq userId
+     * @property {number|null} [cmd] MsgReq cmd
+     * @property {Uint8Array|null} [reqBytes] MsgReq reqBytes
+     * @property {number|null} [clientTransId] MsgReq clientTransId
+     */
+
+    /**
+     * Constructs a new MsgReq.
+     * @exports MsgReq
+     * @classdesc Represents a MsgReq.
+     * @implements IMsgReq
+     * @constructor
+     * @param {IMsgReq=} [properties] Properties to set
+     */
+    function MsgReq(properties) {
+        if (properties)
+            for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * MsgReq userId.
+     * @member {number|Long} userId
+     * @memberof MsgReq
+     * @instance
+     */
+    MsgReq.prototype.userId = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
+
+    /**
+     * MsgReq cmd.
+     * @member {number} cmd
+     * @memberof MsgReq
+     * @instance
+     */
+    MsgReq.prototype.cmd = 0;
+
+    /**
+     * MsgReq reqBytes.
+     * @member {Uint8Array} reqBytes
+     * @memberof MsgReq
+     * @instance
+     */
+    MsgReq.prototype.reqBytes = $util.newBuffer([]);
+
+    /**
+     * MsgReq clientTransId.
+     * @member {number} clientTransId
+     * @memberof MsgReq
+     * @instance
+     */
+    MsgReq.prototype.clientTransId = 0;
+
+    /**
+     * Creates a new MsgReq instance using the specified properties.
+     * @function create
+     * @memberof MsgReq
+     * @static
+     * @param {IMsgReq=} [properties] Properties to set
+     * @returns {MsgReq} MsgReq instance
+     */
+    MsgReq.create = function create(properties) {
+        return new MsgReq(properties);
+    };
+
+    /**
+     * Encodes the specified MsgReq message. Does not implicitly {@link MsgReq.verify|verify} messages.
+     * @function encode
+     * @memberof MsgReq
+     * @static
+     * @param {IMsgReq} message MsgReq message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    MsgReq.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.userId != null && Object.hasOwnProperty.call(message, "userId"))
+            writer.uint32(/* id 1, wireType 0 =*/8).uint64(message.userId);
+        if (message.cmd != null && Object.hasOwnProperty.call(message, "cmd"))
+            writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.cmd);
+        if (message.reqBytes != null && Object.hasOwnProperty.call(message, "reqBytes"))
+            writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.reqBytes);
+        if (message.clientTransId != null && Object.hasOwnProperty.call(message, "clientTransId"))
+            writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.clientTransId);
+        return writer;
+    };
+
+    /**
+     * Encodes the specified MsgReq message, length delimited. Does not implicitly {@link MsgReq.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof MsgReq
+     * @static
+     * @param {IMsgReq} message MsgReq message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    MsgReq.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes a MsgReq message from the specified reader or buffer.
+     * @function decode
+     * @memberof MsgReq
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {MsgReq} MsgReq
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    MsgReq.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        let end = length === undefined ? reader.len : reader.pos + length, message = new $root.MsgReq();
+        while (reader.pos < end) {
+            let tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.userId = reader.uint64();
+                    break;
+                }
+            case 2: {
+                    message.cmd = reader.uint32();
+                    break;
+                }
+            case 3: {
+                    message.reqBytes = reader.bytes();
+                    break;
+                }
+            case 4: {
+                    message.clientTransId = reader.uint32();
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes a MsgReq message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof MsgReq
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {MsgReq} MsgReq
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    MsgReq.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies a MsgReq message.
+     * @function verify
+     * @memberof MsgReq
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    MsgReq.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.userId != null && message.hasOwnProperty("userId"))
+            if (!$util.isInteger(message.userId) && !(message.userId && $util.isInteger(message.userId.low) && $util.isInteger(message.userId.high)))
+                return "userId: integer|Long expected";
+        if (message.cmd != null && message.hasOwnProperty("cmd"))
+            if (!$util.isInteger(message.cmd))
+                return "cmd: integer expected";
+        if (message.reqBytes != null && message.hasOwnProperty("reqBytes"))
+            if (!(message.reqBytes && typeof message.reqBytes.length === "number" || $util.isString(message.reqBytes)))
+                return "reqBytes: buffer expected";
+        if (message.clientTransId != null && message.hasOwnProperty("clientTransId"))
+            if (!$util.isInteger(message.clientTransId))
+                return "clientTransId: integer expected";
+        return null;
+    };
+
+    /**
+     * Creates a MsgReq message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof MsgReq
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {MsgReq} MsgReq
+     */
+    MsgReq.fromObject = function fromObject(object) {
+        if (object instanceof $root.MsgReq)
+            return object;
+        let message = new $root.MsgReq();
+        if (object.userId != null)
+            if ($util.Long)
+                (message.userId = $util.Long.fromValue(object.userId)).unsigned = true;
+            else if (typeof object.userId === "string")
+                message.userId = parseInt(object.userId, 10);
+            else if (typeof object.userId === "number")
+                message.userId = object.userId;
+            else if (typeof object.userId === "object")
+                message.userId = new $util.LongBits(object.userId.low >>> 0, object.userId.high >>> 0).toNumber(true);
+        if (object.cmd != null)
+            message.cmd = object.cmd >>> 0;
+        if (object.reqBytes != null)
+            if (typeof object.reqBytes === "string")
+                $util.base64.decode(object.reqBytes, message.reqBytes = $util.newBuffer($util.base64.length(object.reqBytes)), 0);
+            else if (object.reqBytes.length >= 0)
+                message.reqBytes = object.reqBytes;
+        if (object.clientTransId != null)
+            message.clientTransId = object.clientTransId >>> 0;
+        return message;
+    };
+
+    /**
+     * Creates a plain object from a MsgReq message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof MsgReq
+     * @static
+     * @param {MsgReq} message MsgReq
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    MsgReq.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        let object = {};
+        if (options.defaults) {
+            if ($util.Long) {
+                let long = new $util.Long(0, 0, true);
+                object.userId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+            } else
+                object.userId = options.longs === String ? "0" : 0;
+            object.cmd = 0;
+            if (options.bytes === String)
+                object.reqBytes = "";
+            else {
+                object.reqBytes = [];
+                if (options.bytes !== Array)
+                    object.reqBytes = $util.newBuffer(object.reqBytes);
+            }
+            object.clientTransId = 0;
+        }
+        if (message.userId != null && message.hasOwnProperty("userId"))
+            if (typeof message.userId === "number")
+                object.userId = options.longs === String ? String(message.userId) : message.userId;
+            else
+                object.userId = options.longs === String ? $util.Long.prototype.toString.call(message.userId) : options.longs === Number ? new $util.LongBits(message.userId.low >>> 0, message.userId.high >>> 0).toNumber(true) : message.userId;
+        if (message.cmd != null && message.hasOwnProperty("cmd"))
+            object.cmd = message.cmd;
+        if (message.reqBytes != null && message.hasOwnProperty("reqBytes"))
+            object.reqBytes = options.bytes === String ? $util.base64.encode(message.reqBytes, 0, message.reqBytes.length) : options.bytes === Array ? Array.prototype.slice.call(message.reqBytes) : message.reqBytes;
+        if (message.clientTransId != null && message.hasOwnProperty("clientTransId"))
+            object.clientTransId = message.clientTransId;
+        return object;
+    };
+
+    /**
+     * Converts this MsgReq to JSON.
+     * @function toJSON
+     * @memberof MsgReq
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    MsgReq.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for MsgReq
+     * @function getTypeUrl
+     * @memberof MsgReq
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    MsgReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/MsgReq";
+    };
+
+    return MsgReq;
+})();
+
+export const MsgRsp = $root.MsgRsp = (() => {
+
+    /**
+     * Properties of a MsgRsp.
+     * @exports IMsgRsp
+     * @interface IMsgRsp
+     * @property {number|null} [ret] MsgRsp ret
+     * @property {number|null} [cmd] MsgRsp cmd
+     * @property {Uint8Array|null} [rspBytes] MsgRsp rspBytes
+     */
+
+    /**
+     * Constructs a new MsgRsp.
+     * @exports MsgRsp
+     * @classdesc Represents a MsgRsp.
+     * @implements IMsgRsp
+     * @constructor
+     * @param {IMsgRsp=} [properties] Properties to set
+     */
+    function MsgRsp(properties) {
+        if (properties)
+            for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * MsgRsp ret.
+     * @member {number} ret
+     * @memberof MsgRsp
+     * @instance
+     */
+    MsgRsp.prototype.ret = 0;
+
+    /**
+     * MsgRsp cmd.
+     * @member {number} cmd
+     * @memberof MsgRsp
+     * @instance
+     */
+    MsgRsp.prototype.cmd = 0;
+
+    /**
+     * MsgRsp rspBytes.
+     * @member {Uint8Array} rspBytes
+     * @memberof MsgRsp
+     * @instance
+     */
+    MsgRsp.prototype.rspBytes = $util.newBuffer([]);
+
+    /**
+     * Creates a new MsgRsp instance using the specified properties.
+     * @function create
+     * @memberof MsgRsp
+     * @static
+     * @param {IMsgRsp=} [properties] Properties to set
+     * @returns {MsgRsp} MsgRsp instance
+     */
+    MsgRsp.create = function create(properties) {
+        return new MsgRsp(properties);
+    };
+
+    /**
+     * Encodes the specified MsgRsp message. Does not implicitly {@link MsgRsp.verify|verify} messages.
+     * @function encode
+     * @memberof MsgRsp
+     * @static
+     * @param {IMsgRsp} message MsgRsp message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    MsgRsp.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.ret != null && Object.hasOwnProperty.call(message, "ret"))
+            writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.ret);
+        if (message.cmd != null && Object.hasOwnProperty.call(message, "cmd"))
+            writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.cmd);
+        if (message.rspBytes != null && Object.hasOwnProperty.call(message, "rspBytes"))
+            writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.rspBytes);
+        return writer;
+    };
+
+    /**
+     * Encodes the specified MsgRsp message, length delimited. Does not implicitly {@link MsgRsp.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof MsgRsp
+     * @static
+     * @param {IMsgRsp} message MsgRsp message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    MsgRsp.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes a MsgRsp message from the specified reader or buffer.
+     * @function decode
+     * @memberof MsgRsp
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {MsgRsp} MsgRsp
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    MsgRsp.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        let end = length === undefined ? reader.len : reader.pos + length, message = new $root.MsgRsp();
+        while (reader.pos < end) {
+            let tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.ret = reader.uint32();
+                    break;
+                }
+            case 2: {
+                    message.cmd = reader.uint32();
+                    break;
+                }
+            case 3: {
+                    message.rspBytes = reader.bytes();
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes a MsgRsp message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof MsgRsp
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {MsgRsp} MsgRsp
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    MsgRsp.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies a MsgRsp message.
+     * @function verify
+     * @memberof MsgRsp
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    MsgRsp.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.ret != null && message.hasOwnProperty("ret"))
+            if (!$util.isInteger(message.ret))
+                return "ret: integer expected";
+        if (message.cmd != null && message.hasOwnProperty("cmd"))
+            if (!$util.isInteger(message.cmd))
+                return "cmd: integer expected";
+        if (message.rspBytes != null && message.hasOwnProperty("rspBytes"))
+            if (!(message.rspBytes && typeof message.rspBytes.length === "number" || $util.isString(message.rspBytes)))
+                return "rspBytes: buffer expected";
+        return null;
+    };
+
+    /**
+     * Creates a MsgRsp message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof MsgRsp
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {MsgRsp} MsgRsp
+     */
+    MsgRsp.fromObject = function fromObject(object) {
+        if (object instanceof $root.MsgRsp)
+            return object;
+        let message = new $root.MsgRsp();
+        if (object.ret != null)
+            message.ret = object.ret >>> 0;
+        if (object.cmd != null)
+            message.cmd = object.cmd >>> 0;
+        if (object.rspBytes != null)
+            if (typeof object.rspBytes === "string")
+                $util.base64.decode(object.rspBytes, message.rspBytes = $util.newBuffer($util.base64.length(object.rspBytes)), 0);
+            else if (object.rspBytes.length >= 0)
+                message.rspBytes = object.rspBytes;
+        return message;
+    };
+
+    /**
+     * Creates a plain object from a MsgRsp message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof MsgRsp
+     * @static
+     * @param {MsgRsp} message MsgRsp
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    MsgRsp.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        let object = {};
+        if (options.defaults) {
+            object.ret = 0;
+            object.cmd = 0;
+            if (options.bytes === String)
+                object.rspBytes = "";
+            else {
+                object.rspBytes = [];
+                if (options.bytes !== Array)
+                    object.rspBytes = $util.newBuffer(object.rspBytes);
+            }
+        }
+        if (message.ret != null && message.hasOwnProperty("ret"))
+            object.ret = message.ret;
+        if (message.cmd != null && message.hasOwnProperty("cmd"))
+            object.cmd = message.cmd;
+        if (message.rspBytes != null && message.hasOwnProperty("rspBytes"))
+            object.rspBytes = options.bytes === String ? $util.base64.encode(message.rspBytes, 0, message.rspBytes.length) : options.bytes === Array ? Array.prototype.slice.call(message.rspBytes) : message.rspBytes;
+        return object;
+    };
+
+    /**
+     * Converts this MsgRsp to JSON.
+     * @function toJSON
+     * @memberof MsgRsp
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    MsgRsp.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for MsgRsp
+     * @function getTypeUrl
+     * @memberof MsgRsp
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    MsgRsp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/MsgRsp";
+    };
+
+    return MsgRsp;
+})();
+
 export const UserDBInfo = $root.UserDBInfo = (() => {
 
     /**
@@ -746,6 +1305,20 @@ export const LoginReq = $root.LoginReq = (() => {
         return typeUrlPrefix + "/LoginReq";
     };
 
+    /**
+     * EnumCMD enum.
+     * @name LoginReq.EnumCMD
+     * @enum {number}
+     * @property {number} NONE=0 NONE value
+     * @property {number} CMD=16777217 CMD value
+     */
+    LoginReq.EnumCMD = (function() {
+        const valuesById = {}, values = Object.create(valuesById);
+        values[valuesById[0] = "NONE"] = 0;
+        values[valuesById[16777217] = "CMD"] = 16777217;
+        return values;
+    })();
+
     return LoginReq;
 })();
 
@@ -950,6 +1523,20 @@ export const LoginRsp = $root.LoginRsp = (() => {
         }
         return typeUrlPrefix + "/LoginRsp";
     };
+
+    /**
+     * EnumCMD enum.
+     * @name LoginRsp.EnumCMD
+     * @enum {number}
+     * @property {number} NONE=0 NONE value
+     * @property {number} CMD=16777218 CMD value
+     */
+    LoginRsp.EnumCMD = (function() {
+        const valuesById = {}, values = Object.create(valuesById);
+        values[valuesById[0] = "NONE"] = 0;
+        values[valuesById[16777218] = "CMD"] = 16777218;
+        return values;
+    })();
 
     return LoginRsp;
 })();

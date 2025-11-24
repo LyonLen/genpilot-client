@@ -93,11 +93,19 @@ export const useUserStore = defineStore("user", {
           const req = { userId: 10001 } as protoTypes.ILoginReq;
           // 创建并编码protobuf消息
           const loginMessage = new protoTypes.LoginReq(req);
+
+          const msgMessage = new protoTypes.MsgReq();
+          msgMessage.cmd = protoTypes.LoginReq.EnumCMD.CMD;
+          msgMessage.userId = 10001;
           const reqBytes = protoTypes.LoginReq.encode(loginMessage).finish();
           const realReqBytes = reqBytes.slice(0, reqBytes.byteLength);
-          console.log("realReqBytes ", realReqBytes);
+          msgMessage.reqBytes = realReqBytes;
+
+          const msgBytes = protoTypes.MsgReq.encode(msgMessage).finish();
+          const realMsgBytes = msgBytes.slice(0, msgBytes.byteLength);
+          console.log("realMsgBytes ", realMsgBytes);
           axios
-            .post(loginUrl, realReqBytes, {
+            .post(loginUrl, realMsgBytes, {
               headers: {
                 "Content-Type": "application/x-protobuf",
                 Accept: "application/x-protobuf",

@@ -2,8 +2,10 @@ syntax = "proto3";
 
 // 登录包
 message LoginReq {
+  enum EnumCMD {NONE = 0; CMD = 0x01000001;}
   uint64 user_id = 1; // 用户唯一标识
 }
 message LoginRsp {
+  enum EnumCMD {NONE = 0; CMD = 0x01000002;}
   uint32 ret = 1;
 }

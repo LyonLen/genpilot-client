@@ -1,5 +1,229 @@
 import * as $protobuf from "protobufjs";
 import Long = require("long");
+/** Properties of a MsgReq. */
+export interface IMsgReq {
+
+    /** MsgReq userId */
+    userId?: (number|Long|null);
+
+    /** MsgReq cmd */
+    cmd?: (number|null);
+
+    /** MsgReq reqBytes */
+    reqBytes?: (Uint8Array|null);
+
+    /** MsgReq clientTransId */
+    clientTransId?: (number|null);
+}
+
+/** Represents a MsgReq. */
+export class MsgReq implements IMsgReq {
+
+    /**
+     * Constructs a new MsgReq.
+     * @param [properties] Properties to set
+     */
+    constructor(properties?: IMsgReq);
+
+    /** MsgReq userId. */
+    public userId: (number|Long);
+
+    /** MsgReq cmd. */
+    public cmd: number;
+
+    /** MsgReq reqBytes. */
+    public reqBytes: Uint8Array;
+
+    /** MsgReq clientTransId. */
+    public clientTransId: number;
+
+    /**
+     * Creates a new MsgReq instance using the specified properties.
+     * @param [properties] Properties to set
+     * @returns MsgReq instance
+     */
+    public static create(properties?: IMsgReq): MsgReq;
+
+    /**
+     * Encodes the specified MsgReq message. Does not implicitly {@link MsgReq.verify|verify} messages.
+     * @param message MsgReq message or plain object to encode
+     * @param [writer] Writer to encode to
+     * @returns Writer
+     */
+    public static encode(message: IMsgReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+    /**
+     * Encodes the specified MsgReq message, length delimited. Does not implicitly {@link MsgReq.verify|verify} messages.
+     * @param message MsgReq message or plain object to encode
+     * @param [writer] Writer to encode to
+     * @returns Writer
+     */
+    public static encodeDelimited(message: IMsgReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+    /**
+     * Decodes a MsgReq message from the specified reader or buffer.
+     * @param reader Reader or buffer to decode from
+     * @param [length] Message length if known beforehand
+     * @returns MsgReq
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): MsgReq;
+
+    /**
+     * Decodes a MsgReq message from the specified reader or buffer, length delimited.
+     * @param reader Reader or buffer to decode from
+     * @returns MsgReq
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): MsgReq;
+
+    /**
+     * Verifies a MsgReq message.
+     * @param message Plain object to verify
+     * @returns `null` if valid, otherwise the reason why it is not
+     */
+    public static verify(message: { [k: string]: any }): (string|null);
+
+    /**
+     * Creates a MsgReq message from a plain object. Also converts values to their respective internal types.
+     * @param object Plain object
+     * @returns MsgReq
+     */
+    public static fromObject(object: { [k: string]: any }): MsgReq;
+
+    /**
+     * Creates a plain object from a MsgReq message. Also converts values to other types if specified.
+     * @param message MsgReq
+     * @param [options] Conversion options
+     * @returns Plain object
+     */
+    public static toObject(message: MsgReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+    /**
+     * Converts this MsgReq to JSON.
+     * @returns JSON object
+     */
+    public toJSON(): { [k: string]: any };
+
+    /**
+     * Gets the default type url for MsgReq
+     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns The default type url
+     */
+    public static getTypeUrl(typeUrlPrefix?: string): string;
+}
+
+/** Properties of a MsgRsp. */
+export interface IMsgRsp {
+
+    /** MsgRsp ret */
+    ret?: (number|null);
+
+    /** MsgRsp cmd */
+    cmd?: (number|null);
+
+    /** MsgRsp rspBytes */
+    rspBytes?: (Uint8Array|null);
+}
+
+/** Represents a MsgRsp. */
+export class MsgRsp implements IMsgRsp {
+
+    /**
+     * Constructs a new MsgRsp.
+     * @param [properties] Properties to set
+     */
+    constructor(properties?: IMsgRsp);
+
+    /** MsgRsp ret. */
+    public ret: number;
+
+    /** MsgRsp cmd. */
+    public cmd: number;
+
+    /** MsgRsp rspBytes. */
+    public rspBytes: Uint8Array;
+
+    /**
+     * Creates a new MsgRsp instance using the specified properties.
+     * @param [properties] Properties to set
+     * @returns MsgRsp instance
+     */
+    public static create(properties?: IMsgRsp): MsgRsp;
+
+    /**
+     * Encodes the specified MsgRsp message. Does not implicitly {@link MsgRsp.verify|verify} messages.
+     * @param message MsgRsp message or plain object to encode
+     * @param [writer] Writer to encode to
+     * @returns Writer
+     */
+    public static encode(message: IMsgRsp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+    /**
+     * Encodes the specified MsgRsp message, length delimited. Does not implicitly {@link MsgRsp.verify|verify} messages.
+     * @param message MsgRsp message or plain object to encode
+     * @param [writer] Writer to encode to
+     * @returns Writer
+     */
+    public static encodeDelimited(message: IMsgRsp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+    /**
+     * Decodes a MsgRsp message from the specified reader or buffer.
+     * @param reader Reader or buffer to decode from
+     * @param [length] Message length if known beforehand
+     * @returns MsgRsp
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): MsgRsp;
+
+    /**
+     * Decodes a MsgRsp message from the specified reader or buffer, length delimited.
+     * @param reader Reader or buffer to decode from
+     * @returns MsgRsp
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): MsgRsp;
+
+    /**
+     * Verifies a MsgRsp message.
+     * @param message Plain object to verify
+     * @returns `null` if valid, otherwise the reason why it is not
+     */
+    public static verify(message: { [k: string]: any }): (string|null);
+
+    /**
+     * Creates a MsgRsp message from a plain object. Also converts values to their respective internal types.
+     * @param object Plain object
+     * @returns MsgRsp
+     */
+    public static fromObject(object: { [k: string]: any }): MsgRsp;
+
+    /**
+     * Creates a plain object from a MsgRsp message. Also converts values to other types if specified.
+     * @param message MsgRsp
+     * @param [options] Conversion options
+     * @returns Plain object
+     */
+    public static toObject(message: MsgRsp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+    /**
+     * Converts this MsgRsp to JSON.
+     * @returns JSON object
+     */
+    public toJSON(): { [k: string]: any };
+
+    /**
+     * Gets the default type url for MsgRsp
+     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns The default type url
+     */
+    public static getTypeUrl(typeUrlPrefix?: string): string;
+}
+
 /** Properties of a UserDBInfo. */
 export interface IUserDBInfo {
 
@@ -315,6 +539,15 @@ export class LoginReq implements ILoginReq {
     public static getTypeUrl(typeUrlPrefix?: string): string;
 }
 
+export namespace LoginReq {
+
+    /** EnumCMD enum. */
+    enum EnumCMD {
+        NONE = 0,
+        CMD = 16777217
+    }
+}
+
 /** Properties of a LoginRsp. */
 export interface ILoginRsp {
 
@@ -410,4 +643,13 @@ export class LoginRsp implements ILoginRsp {
      * @returns The default type url
      */
     public static getTypeUrl(typeUrlPrefix?: string): string;
+}
+
+export namespace LoginRsp {
+
+    /** EnumCMD enum. */
+    enum EnumCMD {
+        NONE = 0,
+        CMD = 16777218
+    }
 }

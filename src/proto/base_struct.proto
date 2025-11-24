@@ -1,5 +1,17 @@
 syntax = "proto3";
 
+message MsgReq {
+  uint64 user_id         = 1;
+  uint32 cmd             = 2;
+  bytes req_bytes        = 3;
+  uint32 client_trans_id = 4;
+}
+message MsgRsp {
+  uint32 ret      = 1;
+  uint32 cmd      = 2;
+  bytes rsp_bytes = 3;
+}
+
 message UserDBInfo {
   uint64 user_id = 1; // 用户唯一id
   UserBaseInfo base_info = 2; // 用户基础数据
