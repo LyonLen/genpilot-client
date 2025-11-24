@@ -5,15 +5,12 @@ import { API_ENDPOINTS, buildApiUrl } from "../config/apiConfig";
 import type { genpilot } from "../types/proto/static/bundle";
 
 // 默认用户数据（游客模式）
-const defaultGuestUser: genpilot.common.IUser = {
-  id: "guest",
-  username: "游客用户",
-  email: "guest@example.com",
-  role: "guest",
-  preferences: {
-    darkMode: false,
-    language: "zh-CN",
-    notifications: true,
+const defaultGuestUser: genpilot.IUserDBInfo = {
+  userId: 10001,
+  baseInfo: {
+    username: "游客用户",
+    email: "guest@example.com",
+    role: 0,
   },
 };
 
@@ -21,19 +18,19 @@ export const useUserStore = defineStore("user", {
   state: () => ({
     loading: false,
     isAuthenticated: false,
-    currentUser: null as genpilot.common.IUser | null,
+    currentUser: null as genpilot.IUserDBInfo | null,
     isInitialized: false,
   }),
 
   getters: {
     // 获取当前用户（如果未登录则返回游客用户）
-    user(): genpilot.common.IUser {
+    user(): genpilot.IUserDBInfo {
       return this.currentUser || defaultGuestUser;
     },
 
     // 检查是否为游客
     isGuest(): boolean {
-      return !this.currentUser || this.currentUser.role === "guest";
+      return !this.currentUser || this.currentUser.baseInfo?.role === 1;
     },
 
     // 获取用户偏好设置
@@ -64,7 +61,7 @@ export const useUserStore = defineStore("user", {
         if (savedUser) {
           this.currentUser = savedUser;
           this.isAuthenticated = true;
-          ElMessage.success(`欢迎回来，${savedUser.username}`);
+          ElMessage.success(`欢迎回来，${savedUser.baseInfo?.username}`);
         } else {
           // 使用游客模式
           this.currentUser = null;
@@ -85,7 +82,7 @@ export const useUserStore = defineStore("user", {
     },
 
     // 从本地存储获取用户信息
-    getUserFromStorage(): genpilot.common.IUser | null {
+    getUserFromStorage(): genpilot.IUserDBInfo | null {
       try {
         const storedUser = localStorage.getItem("currentUser");
         if (storedUser) {
@@ -111,7 +108,7 @@ export const useUserStore = defineStore("user", {
     },
 
     // 保存用户信息到本地存储
-    saveUserToStorage(user: genpilot.common.IUser) {
+    saveUserToStorage(user: genpilot.IUserDBInfo) {
       try {
         localStorage.setItem("currentUser", JSON.stringify(user));
       } catch (error) {
@@ -125,16 +122,12 @@ export const useUserStore = defineStore("user", {
       try {
         // TODO: 未来将通过API进行登录验证
         // 暂时使用模拟数据
-        const mockUser: genpilot.common.IUser = {
-          id: "user-1",
-          username: "测试用户",
-          email: email,
-          avatar: "https://randomuser.me/api/portraits/men/32.jpg",
-          role: "user",
-          preferences: {
-            darkMode: false,
-            language: "zh-CN",
-            notifications: true,
+        const mockUser: genpilot.IUserDBInfo = {
+          userId: 10001,
+          baseInfo: {
+            username: "测试用户",
+            email: email,
+            role: 0,
           },
         };
 
@@ -167,7 +160,7 @@ export const useUserStore = defineStore("user", {
     },
 
     // 更新用户信息
-    async updateUserInfo(updates: Partial<genpilot.common.IUser>) {
+    async updateUserInfo(updates: Partial<genpilot.IUserDBInfo>) {
       if (!this.currentUser) {
         ElMessage.warning("请先登录");
         return false;
@@ -189,22 +182,6 @@ export const useUserStore = defineStore("user", {
       } finally {
         this.loading = false;
       }
-    },
-
-    // 更新用户偏好设置
-    updatePreferences(
-      preferences: Partial<genpilot.common.IUser["preferences"]>
-    ) {
-      if (!this.currentUser) {
-        return;
-      }
-
-      const updatedPreferences = {
-        ...(this.currentUser as genpilot.common.IUser).preferences,
-        ...preferences,
-      } as genpilot.common.IUser["preferences"];
-
-      this.updateUserInfo({ preferences: updatedPreferences });
     },
   },
 });

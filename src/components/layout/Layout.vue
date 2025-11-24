@@ -47,13 +47,15 @@
 
           <el-dropdown>
             <span class="user-avatar">
-              <el-avatar :size="36" :src="userStore.user.avatar">
+              <el-avatar :size="36" :src="userStore.user.baseInfo?.avatarUrl">
                 <el-icon><UserFilled /></el-icon>
               </el-avatar>
               <div class="user-info">
-                <span class="user-name">{{ userStore.user.username }}</span>
+                <span class="user-name">{{
+                  userStore.user.baseInfo?.username
+                }}</span>
                 <span class="user-title">{{
-                  userStore.user.role === "user" ? "普通用户" : "游客"
+                  userStore.user.baseInfo?.role === 0 ? "普通用户" : "游客"
                 }}</span>
               </div>
             </span>

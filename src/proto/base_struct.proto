@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package genpilot;
+
+message UserDBInfo {
+  uint64 user_id = 1; // 用户唯一id
+  UserBaseInfo base_info = 2; // 用户基础数据
+}
+
+message UserBaseInfo {
+  string username   = 1;
+  string email      = 2;
+  uint32 role       = 3; // 0 游客 1 普通用户
+  string avatar_url = 4; // 头像url
+}

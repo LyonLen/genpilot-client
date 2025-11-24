@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
-    "proto:generate": "node scripts/generate-proto-types.js",
+    "proto:generate": "powershell -Command \"node scripts/generate-proto-types.js\"",
+    "proto:cpybase": "powershell -Command \"New-Item -ItemType Directory -Force -Path src/proto; Copy-Item -Path '../genpilot-server/proto/base*.proto' -Destination 'src/proto/'; \"",
+    "proto:cpyclient": "powershell -Command \"New-Item -ItemType Directory -Force -Path src/proto; Copy-Item -Path '../genpilot-server/proto/client*.proto' -Destination 'src/proto/'; \"",
     "proto:example": "ts-node src/utils/proto-example.ts"
   },
   "dependencies": {
