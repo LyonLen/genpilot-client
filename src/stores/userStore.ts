@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { ElMessage } from 'element-plus';
 import axios from 'axios';
-import { getApiBaseUrl, API_ENDPOINTS, buildApiUrl } from '../config/apiConfig';
+import { API_ENDPOINTS, buildApiUrl } from '../config/apiConfig';
 
 // 定义用户类型
 export interface User {
