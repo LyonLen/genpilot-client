@@ -3,18 +3,22 @@
     <!-- 系统Logo -->
     <div class="sidebar-logo">
       <h2 v-if="!collapsed">
-          <el-icon><Document /></el-icon>
-          Genpilot
+        <el-icon><Document /></el-icon>
+        Genpilot
       </h2>
       <div v-else class="logo-icon">
         <el-icon><Document /></el-icon>
       </div>
     </div>
-    
+
     <!-- 功能菜单 -->
     <div class="function-section">
       <div class="custom-menu">
-        <router-link to="/mainpage" class="menu-item" :class="{ 'active': activeMenu === '/mainpage' }">
+        <router-link
+          to="/mainpage"
+          class="menu-item"
+          :class="{ active: activeMenu === '/mainpage' }"
+        >
           <div class="menu-content">
             <div class="menu-title">
               <el-icon><Search /></el-icon>
@@ -40,7 +44,7 @@
         </div>
       </div>
     </div>
-    
+
     <!-- 知识库 -->
     <div class="function-section">
       <div class="function-header">知识库</div>
@@ -73,13 +77,13 @@
           <el-icon><Plus /></el-icon>
           <span v-if="!collapsed">新建会话</span>
         </div>
-        
+
         <!-- 会话列表项 -->
-        <div 
-          v-for="session in sessions" 
+        <div
+          v-for="session in sessions"
           :key="session.id"
           class="session-item"
-          :class="{ 'active': activeSessionId === session.id }"
+          :class="{ active: activeSessionId === session.id }"
           @click="selectSession(session.id)"
         >
           <div class="session-content">
@@ -88,16 +92,19 @@
               <span v-if="!collapsed">{{ session.title }}</span>
             </div>
             <div class="session-meta">
-              <span v-if="!collapsed">{{ formatTime(new Date(session.createdAt).getTime()) }}</span>
+              <span v-if="!collapsed">{{
+                formatTime(new Date(session.createdAt).getTime())
+              }}</span>
             </div>
           </div>
           <div class="session-actions">
             <el-tooltip effect="dark" content="删除会话" placement="right">
-              <el-icon 
-                class="delete-icon" 
+              <el-icon
+                class="delete-icon"
                 @click.stop="deleteSession(session.id)"
               >
-                <Delete /></el-icon>
+                <Delete
+              /></el-icon>
             </el-tooltip>
           </div>
         </div>
@@ -107,148 +114,52 @@
 </template>
 
 <script setup lang="ts">
-import { ChatLineRound, Plus, Delete, Search, Document, Check, Collection, EditPen } from '@element-plus/icons-vue';
-import { computed, ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
-import { sessionService, type Session } from '../../api';
+import {
+  ChatLineRound,
+  Plus,
+  Delete,
+  Search,
+  Document,
+  Check,
+  Collection,
+  EditPen,
+} from "@element-plus/icons-vue";
+import { computed, onMounted } from "vue";
+import { useRoute } from "vue-router";
+import { useSessionStore } from "../../stores/sessionStore";
 
 defineProps<{
-  collapsed: boolean
-}>()
+  collapsed: boolean;
+}>();
 
 // 获取当前路由
-const route = useRoute()
+const route = useRoute();
 
 // 计算当前激活的菜单项
 const activeMenu = computed(() => {
-  const path = route.path
-  return path || '/mainpage'
-})
+  const path = route.path;
+  return path || "/mainpage";
+});
 
-// 使用API定义的Session类型
+// 获取会话store
+const sessionStore = useSessionStore();
 
-// 会话数据状态
-const sessions = ref<Session[]>([]);
-const activeSessionId = ref<string>('');
+// 使用store的响应式数据，不进行解构以保持响应性
+const sessions = computed(() => sessionStore.sessions);
+const activeSessionId = computed(() => sessionStore.activeSessionId);
 
-// 不再需要本地生成ID，由API服务提供
+// 从store中解构方法
+const {
+  addNewSession,
+  selectSession,
+  deleteSession,
+  formatTime,
+  initializeSessions,
+} = sessionStore;
 
-// 格式化时间
-const formatTime = (timestamp: number): string => {
-  const date = new Date(timestamp);
-  return date.toLocaleString('zh-CN', {
-    month: 'numeric',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit'
-  });
-};
-
-// 添加新会话
-const addNewSession = async () => {
-  try {
-    // 调用API服务创建新会话
-    const newSession = await sessionService.createSession({
-      title: `新会话 ${sessions.value.length + 1}`
-    });
-    
-    sessions.value.unshift(newSession);
-    activeSessionId.value = newSession.id;
-    
-    console.log('新增会话:', newSession);
-  } catch (error) {
-    console.error('创建会话失败:', error);
-    // 处理错误情况
-  }
-};
-
-// 选择会话
-const selectSession = (id: string) => {
-  activeSessionId.value = id;
-  const session = sessions.value.find((s: Session) => s.id === id);
-  if (session) {
-    console.log('选择会话:', session);
-  }
-};
-
-// 删除会话
-const deleteSession = async (id: string) => {
-  try {
-    // 调用API服务删除会话
-    await sessionService.deleteSession(id);
-    
-    const index = sessions.value.findIndex((s: Session) => s.id === id);
-    if (index !== -1) {
-      sessions.value.splice(index, 1);
-      
-      // 如果删除的是当前活跃会话，则激活第一个会话
-      if (activeSessionId.value === id) {
-        if (sessions.value && sessions.value.length > 0 && sessions.value[0]) {
-          activeSessionId.value = sessions.value[0].id;
-        } else {
-          activeSessionId.value = '';
-        }
-      }
-      
-      console.log('删除会话:', id);
-    }
-  } catch (error) {
-    console.error('删除会话失败:', error);
-    // 处理错误情况
-  }
-};
-
-// 从API获取会话列表
-const fetchSessions = async () => {
-  try {
-    // 调用API服务获取会话列表
-    const sessionList = await sessionService.getSessions();
-    sessions.value = sessionList;
-    
-    // 设置第一个会话为活跃会话
-    if (sessionList && sessionList.length > 0 && sessionList[0]) {
-      activeSessionId.value = sessionList[0].id;
-    }
-  } catch (error) {
-    console.error('获取会话列表失败:', error);
-    // 处理错误情况，可以使用默认数据
-    console.log('使用默认会话数据');
-    
-    // 使用默认会话数据作为回退
-      const defaultSessions: Session[] = [
-        {
-          id: 'default-1',
-          title: '项目规划讨论',
-          createdAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
-          updatedAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
-          messageCount: 0
-        },
-        {
-          id: 'default-2', 
-          title: 'Vue3性能优化',
-          createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-          updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-          messageCount: 0
-        },
-        {
-          id: 'default-3',
-          title: 'TypeScript类型定义',
-          createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-          updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-          messageCount: 0
-        }
-      ];
-    
-    sessions.value = defaultSessions;
-    if (defaultSessions && defaultSessions.length > 0 && defaultSessions[0]) {
-      activeSessionId.value = defaultSessions[0].id;
-    }
-  }
-};
-
-// 组件挂载时从API获取会话数据
+// 组件挂载时从store初始化会话数据
 onMounted(() => {
-  fetchSessions();
+  initializeSessions();
 });
 </script>
 
@@ -322,7 +233,7 @@ onMounted(() => {
 }
 
 .menu-item.active::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 50%;
@@ -616,15 +527,15 @@ onMounted(() => {
     transform: translateX(-100%);
     transition: transform 0.3s ease;
   }
-  
+
   .sidebar-container:not(.sidebar-collapsed) {
     transform: translateX(0);
   }
-  
+
   .sidebar-container.sidebar-collapsed {
     transform: translateX(-100%);
   }
-  
+
   .session-section {
     height: 250px;
   }
