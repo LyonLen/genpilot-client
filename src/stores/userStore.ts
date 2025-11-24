@@ -1,5 +1,7 @@
 import { defineStore } from 'pinia';
 import { ElMessage } from 'element-plus';
+import axios from 'axios';
+import { getApiBaseUrl, API_ENDPOINTS, buildApiUrl } from '../config/apiConfig';
 
 // 定义用户类型
 export interface User {
@@ -104,6 +106,17 @@ export const useUserStore = defineStore('user', {
         const storedUser = localStorage.getItem('currentUser');
         if (storedUser) {
           return JSON.parse(storedUser);
+        } else {
+          const loginUrl = buildApiUrl(API_ENDPOINTS.USER.LOGIN);
+          axios.get(loginUrl, {
+            params: {
+              userid: '10001'
+            }
+          }).then(res => {
+            if (res.data) {
+              console.log("get user from server ", JSON.stringify(res.data));
+            }
+          });
         }
       } catch (error) {
         console.error('从本地存储读取用户数据失败:', error);
