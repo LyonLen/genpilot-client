@@ -3,10 +3,52 @@
     <div class="search-container">
       <div class="search-header">
         <h1 class="search-title">学术搜索</h1>
-        <p>请输入您想要搜索的学术关键词或问题，我将为您查找相关的学术文献和研究成果。</p>
+        <p>
+          请输入您想要搜索的学术关键词或问题，我将为您查找相关的学术文献和研究成果。
+        </p>
       </div>
       <!-- 搜索标签页 -->
       <el-tabs v-model="activeTab" class="search-tabs">
+        <el-tab-pane label="学术搜索" name="academic">
+          <div class="chat-interface">
+            <div class="chat-input-wrapper">
+              <el-input
+                v-model="searchQuery"
+                placeholder="请输入学术关键词或问题..."
+                class="chat-input"
+                @keyup.enter="handleSearch"
+                type="textarea"
+                :rows="3"
+              >
+              </el-input>
+              <div class="controls-container">
+                <div class="deep-search-switch">
+                  <el-switch
+                    v-model="isDeepSearch"
+                    active-text="深度搜索"
+                    inactive-text=""
+                    style="--el-switch-on-color: #409eff"
+                  />
+                </div>
+                <div class="model-selection">
+                  <el-select v-model="selectedModel" class="model-select">
+                    <el-option label="DeepSeek-V3" value="deepseek-v3" />
+                    <el-option label="GPT-4" value="gpt-4" />
+                    <el-option label="Claude 3" value="claude-3" />
+                  </el-select>
+                </div>
+                <el-button
+                  type="primary"
+                  @click="handleSearch"
+                  class="search-btn"
+                >
+                  <el-icon><Position /></el-icon>
+                  <span>发送</span>
+                </el-button>
+              </div>
+            </div>
+          </div>
+        </el-tab-pane>
         <el-tab-pane label="简单搜索" name="simple">
           <div class="chat-interface">
             <div class="chat-input-wrapper">
@@ -27,7 +69,11 @@
                     <el-option label="Claude 3" value="claude-3" />
                   </el-select>
                 </div>
-                <el-button type="primary" @click="handleSearch" class="search-btn">
+                <el-button
+                  type="primary"
+                  @click="handleSearch"
+                  class="search-btn"
+                >
                   <el-icon><Position /></el-icon>
                   <span>发送</span>
                 </el-button>
@@ -35,12 +81,12 @@
             </div>
           </div>
         </el-tab-pane>
-        <el-tab-pane label="学术搜索" name="academic">
+        <el-tab-pane label="AI问答" name="aichat">
           <div class="chat-interface">
             <div class="chat-input-wrapper">
               <el-input
                 v-model="searchQuery"
-                placeholder="请输入学术关键词或问题..."
+                placeholder="与我畅所欲言，让我帮助你解决问题"
                 class="chat-input"
                 @keyup.enter="handleSearch"
                 type="textarea"
@@ -48,14 +94,6 @@
               >
               </el-input>
               <div class="controls-container">
-                 <div class="deep-search-switch">
-                  <el-switch
-                    v-model="isDeepSearch"
-                    active-text="深度搜索"
-                    inactive-text=""
-                    style="--el-switch-on-color: #409eff"
-                  />
-                </div>
                 <div class="model-selection">
                   <el-select v-model="selectedModel" class="model-select">
                     <el-option label="DeepSeek-V3" value="deepseek-v3" />
@@ -63,7 +101,11 @@
                     <el-option label="Claude 3" value="claude-3" />
                   </el-select>
                 </div>
-                <el-button type="primary" @click="handleSearch" class="search-btn">
+                <el-button
+                  type="primary"
+                  @click="handleSearch"
+                  class="search-btn"
+                >
                   <el-icon><Position /></el-icon>
                   <span>发送</span>
                 </el-button>
@@ -73,12 +115,16 @@
         </el-tab-pane>
       </el-tabs>
     </div>
-    
+
     <div class="main-content">
       <div class="content-left">
         <transition name="slide-right" mode="out-in" :delay="200">
           <keep-alive>
-            <el-card v-if="mainContentVisible" shadow="hover" class="article-card">
+            <el-card
+              v-if="mainContentVisible"
+              shadow="hover"
+              class="article-card"
+            >
               <component :is="ArticlesList" />
             </el-card>
           </keep-alive>
@@ -89,73 +135,81 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import ArticlesList from '../../components/mainpage/ArticlesList.vue'
-import { Position } from '@element-plus/icons-vue'
+import { ref, onMounted, onBeforeUnmount } from "vue";
+import ArticlesList from "../../components/mainpage/ArticlesList.vue";
+import { Position } from "@element-plus/icons-vue";
 
-const mainContentVisible = ref(true)
-const isMobile = ref(false)
-const visibleItems = ref(5)
-const activeTab = ref('simple') // 'simple', 'academic'
-const isDeepSearch = ref(false) // 是否开启深度搜索
+const mainContentVisible = ref(true);
+const isMobile = ref(false);
+const visibleItems = ref(5);
+const activeTab = ref("academic"); // 'simple', 'academic'
+const isDeepSearch = ref(false); // 是否开启深度搜索
 
 const handleResize = () => {
-  isMobile.value = window.innerWidth < 768
-  visibleItems.value = isMobile.value ? 3 : 5
-}
+  isMobile.value = window.innerWidth < 768;
+  visibleItems.value = isMobile.value ? 3 : 5;
+};
 
 const preloadResources = () => {
-  if ('requestIdleCallback' in window) {
+  if ("requestIdleCallback" in window) {
     window.requestIdleCallback(() => {
-      const criticalImages = ['/assets/logo.png']
-      criticalImages.forEach(src => {
-        const img = new Image()
-        img.src = src
-      })
-    })
+      const criticalImages = ["/assets/logo.png"];
+      criticalImages.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    });
   }
-}
+};
 
 onMounted(() => {
-  handleResize()
-  window.addEventListener('resize', handleResize, { passive: true })
-  
-  preloadResources()
-  
-  mainContentVisible.value = true
-  
-  if (typeof window !== 'undefined' && window.performance) {
-    const perfEntries = performance.getEntriesByType('navigation')
+  handleResize();
+  window.addEventListener("resize", handleResize, { passive: true });
+
+  preloadResources();
+
+  mainContentVisible.value = true;
+
+  if (typeof window !== "undefined" && window.performance) {
+    const perfEntries = performance.getEntriesByType("navigation");
     if (perfEntries.length > 0) {
-      const navEntry = perfEntries[0] as PerformanceNavigationTiming
-      console.log('页面加载性能指标:')
-      console.log('DOM 内容加载完成:', navEntry.domContentLoadedEventEnd - navEntry.startTime, 'ms')
-      console.log('页面完全加载:', navEntry.loadEventEnd - navEntry.startTime, 'ms')
+      const navEntry = perfEntries[0] as PerformanceNavigationTiming;
+      console.log("页面加载性能指标:");
+      console.log(
+        "DOM 内容加载完成:",
+        navEntry.domContentLoadedEventEnd - navEntry.startTime,
+        "ms"
+      );
+      console.log(
+        "页面完全加载:",
+        navEntry.loadEventEnd - navEntry.startTime,
+        "ms"
+      );
     }
   }
-})
+});
 
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', handleResize)
-})
+  window.removeEventListener("resize", handleResize);
+});
 
-const searchQuery = ref('')
-const selectedModel = ref('deepseek-v3') // 默认选择DeepSeek-V3模型
+const searchQuery = ref("");
+const selectedModel = ref("deepseek-v3"); // 默认选择DeepSeek-V3模型
 
 // 处理搜索
 const handleSearch = (tag?: string) => {
   if (tag) {
-    searchQuery.value = tag
+    searchQuery.value = tag;
   }
-  
-  if (!searchQuery.value.trim()) return
-  
-  console.log('搜索信息:', {
+
+  if (!searchQuery.value.trim()) return;
+
+  console.log("搜索信息:", {
     query: searchQuery.value,
     type: activeTab.value,
-    model: selectedModel.value
-  })
-}
+    model: selectedModel.value,
+  });
+};
 </script>
 
 <style scoped>
@@ -317,16 +371,16 @@ const handleSearch = (tag?: string) => {
     min-width: 150px;
     padding: 6px 8px;
   }
-  
+
   .model-selection {
     padding: 0;
   }
-  
+
   .model-label {
     font-size: 12px;
     margin-right: 4px;
   }
-  
+
   .model-select {
     width: 90px;
   }
@@ -539,7 +593,7 @@ const handleSearch = (tag?: string) => {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 16px;
   }
-  
+
   .trend-card,
   .trend-section {
     height: 280px;
@@ -551,20 +605,20 @@ const handleSearch = (tag?: string) => {
     padding: 16px;
     width: 70%;
   }
-  
+
   .content-right {
     order: -1;
   }
-  
+
   .search-input {
     width: 90%;
   }
-  
+
   .mainpage-cards {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
   }
-  
+
   .trend-card,
   .trend-section {
     height: 300px;
@@ -576,37 +630,37 @@ const handleSearch = (tag?: string) => {
     padding: 0;
     width: 90%;
   }
-  
+
   .page-title {
     margin-bottom: 16px;
   }
-  
+
   .search-card {
     margin-bottom: 0;
   }
-  
+
   .search-container {
     padding: 20px 12px;
   }
-  
+
   .search-header {
     margin-bottom: 16px;
   }
-  
+
   .search-input {
     width: 100%;
   }
-  
+
   .mainpage-cards {
     grid-template-columns: 1fr;
     gap: 12px;
     margin-bottom: 16px;
   }
-  
+
   .main-content {
     gap: 16px;
   }
-  
+
   .trend-card,
   .trend-section {
     height: 250px;
@@ -618,31 +672,31 @@ const handleSearch = (tag?: string) => {
     padding: 8px 6px;
     width: 100%;
   }
-  
+
   .search-tags {
     justify-content: flex-start;
     overflow-x: auto;
     padding-bottom: 8px;
     gap: 6px;
   }
-  
+
   .search-tags::-webkit-scrollbar {
     height: 4px;
   }
-  
+
   .search-tags::-webkit-scrollbar-track {
     background: #f1f1f1;
   }
-  
+
   .search-tags::-webkit-scrollbar-thumb {
     background: #888;
     border-radius: 2px;
   }
-  
+
   .search-tags::-webkit-scrollbar-thumb:hover {
     background: #555;
   }
-  
+
   .trend-card,
   .trend-section {
     height: 220px;
@@ -710,7 +764,7 @@ const handleSearch = (tag?: string) => {
   .main-content {
     grid-template-columns: 1fr;
   }
-  
+
   .search-input {
     width: 100%;
   }
@@ -720,17 +774,17 @@ const handleSearch = (tag?: string) => {
   .mainpage-cards {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   .quick-access-grid {
     grid-template-columns: repeat(4, 1fr);
   }
-  
+
   .quick-access-icon {
     width: 40px;
     height: 40px;
     font-size: 20px;
   }
-  
+
   .quick-access-label {
     font-size: 11px;
   }
@@ -740,7 +794,7 @@ const handleSearch = (tag?: string) => {
   .mainpage-cards {
     grid-template-columns: 1fr;
   }
-  
+
   .quick-access-grid {
     grid-template-columns: repeat(2, 1fr);
   }
