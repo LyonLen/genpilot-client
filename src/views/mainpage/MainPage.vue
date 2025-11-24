@@ -30,13 +30,13 @@
                     style="--el-switch-on-color: #409eff"
                   />
                 </div>
-                <div class="model-selection">
+                <!-- <div class="model-selection">
                   <el-select v-model="selectedModel" class="model-select">
                     <el-option label="DeepSeek-V3" value="deepseek-v3" />
                     <el-option label="GPT-4" value="gpt-4" />
                     <el-option label="Claude 3" value="claude-3" />
                   </el-select>
-                </div>
+                </div> -->
                 <el-button
                   type="primary"
                   @click="handleSearch"
@@ -62,13 +62,13 @@
               >
               </el-input>
               <div class="controls-container">
-                <div class="model-selection">
+                <!-- <div class="model-selection">
                   <el-select v-model="selectedModel" class="model-select">
                     <el-option label="DeepSeek-V3" value="deepseek-v3" />
                     <el-option label="GPT-4" value="gpt-4" />
                     <el-option label="Claude 3" value="claude-3" />
                   </el-select>
-                </div>
+                </div> -->
                 <el-button
                   type="primary"
                   @click="handleSearch"
@@ -101,6 +101,14 @@
                     <el-option label="Claude 3" value="claude-3" />
                   </el-select>
                 </div>
+                <el-upload
+                  class="doc-uploader"
+                  action="#"
+                  :show-file-list="false"
+                  :on-success="handleDocSuccess"
+                >
+                  <el-icon><Paperclip /></el-icon>
+                </el-upload>
                 <el-button
                   type="primary"
                   @click="handleSearch"
@@ -137,13 +145,17 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import ArticlesList from "../../components/mainpage/ArticlesList.vue";
-import { Position } from "@element-plus/icons-vue";
+import { Position, Paperclip } from "@element-plus/icons-vue";
 
 const mainContentVisible = ref(true);
 const isMobile = ref(false);
 const visibleItems = ref(5);
 const activeTab = ref("academic"); // 'simple', 'academic'
 const isDeepSearch = ref(false); // 是否开启深度搜索
+
+const handleDocSuccess = (res: any, file: any) => {
+  console.log("上传成功:", res, file);
+};
 
 const handleResize = () => {
   isMobile.value = window.innerWidth < 768;
@@ -221,6 +233,17 @@ const handleSearch = (tag?: string) => {
   box-sizing: border-box;
   margin: 0;
   background-color: #f5f7fa;
+}
+
+.doc-uploader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background-color: #e4e7ed;
+  cursor: pointer;
 }
 
 .search-card {
