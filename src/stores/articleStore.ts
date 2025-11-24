@@ -1,6 +1,6 @@
-import { defineStore } from 'pinia';
-import { ElMessage } from 'element-plus';
-import mockArticleData from './MockArticleData';
+import { defineStore } from "pinia";
+import { ElMessage } from "element-plus";
+import mockArticleData from "./MockArticleData";
 
 // 定义研究进展项类型
 export interface ArticleItem {
@@ -20,7 +20,7 @@ export interface ArticleItem {
   is_oa?: boolean;
 }
 
-export const useArticleStore = defineStore('article', {
+export const useArticleStore = defineStore("article", {
   state: () => ({
     loading: false,
     currentPage: 1,
@@ -28,7 +28,7 @@ export const useArticleStore = defineStore('article', {
     // 展开状态的项目ID集合
     expandedItems: {} as Record<string, boolean>,
     // 激活的标签页
-    activeTab: 'recommended',
+    activeTab: "recommended",
     // 推荐文章列表
     recommendedArticles: [] as ArticleItem[],
     // 订阅文章列表
@@ -38,9 +38,11 @@ export const useArticleStore = defineStore('article', {
   getters: {
     // 当前显示的文章列表（根据激活的标签页）
     articleList(): ArticleItem[] {
-      return this.activeTab === 'recommended' ? this.recommendedArticles : this.subscribedArticles;
+      return this.activeTab === "recommended"
+        ? this.recommendedArticles
+        : this.subscribedArticles;
     },
-    
+
     // 显示的列表（分页）
     displayList(): ArticleItem[] {
       const articles = this.articleList;
@@ -49,7 +51,7 @@ export const useArticleStore = defineStore('article', {
       const endIndex = startIndex + this.pageSize;
 
       return articles.slice(startIndex, endIndex);
-    }
+    },
   },
 
   actions: {
@@ -77,13 +79,18 @@ export const useArticleStore = defineStore('article', {
     handleTabChange(tabName?: string) {
       if (tabName) {
         this.activeTab = tabName;
-        ElMessage.success(`已切换到${tabName === 'recommended' ? '推荐' : '订阅'}文章`);
+        ElMessage.success(
+          `已切换到${tabName === "recommended" ? "推荐" : "订阅"}文章`
+        );
       }
       // 切换标签时重置分页
       this.currentPage = 1;
-      
+
       // 保留逻辑结构，未来可用于触发数据加载
-      if (this.activeTab === 'subscribed' && this.subscribedArticles.length === 0) {
+      if (
+        this.activeTab === "subscribed" &&
+        this.subscribedArticles.length === 0
+      ) {
         // 未来将通过API获取数据
         this.initializeSubscribedArticles();
       }
@@ -96,11 +103,11 @@ export const useArticleStore = defineStore('article', {
 
     // 切换收藏状态
     toggleFavorite(id: string | number) {
-      const index = this.articleList.findIndex(item => item.id === id);
+      const index = this.articleList.findIndex((item) => item.id === id);
       if (index !== -1 && this.articleList[index]) {
         const item = this.articleList[index];
         item.isFavorite = !item.isFavorite;
-        ElMessage.success(`${item.isFavorite ? '已收藏' : '已取消收藏'}`);
+        ElMessage.success(`${item.isFavorite ? "已收藏" : "已取消收藏"}`);
       }
     },
 
@@ -113,38 +120,41 @@ export const useArticleStore = defineStore('article', {
     // 打开PDF阅读
     openPdfReading(id: string | number) {
       // 实际应用中这里会跳转到PDF阅读页面或打开PDF阅读器
-      ElMessage.info('打开PDF阅读器，论文ID: ' + id);
+      ElMessage.info("打开PDF阅读器，论文ID: " + id);
     },
 
     // 格式化日期
     formatDate(dateString: string): string {
       const date = new Date(dateString);
-      return new Intl.DateTimeFormat('zh-CN', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
+      return new Intl.DateTimeFormat("zh-CN", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
       }).format(date);
     },
 
     // 截断文本
-    truncateText(text: string | null | undefined, maxLength: number = 150): string {
+    truncateText(
+      text: string | null | undefined,
+      maxLength: number = 150
+    ): string {
       if (!text || text.length <= maxLength) {
-        return text || '';
+        return text || "";
       }
-      return text.substring(0, maxLength) + '...';
+      return text.substring(0, maxLength) + "...";
     },
 
     // 获取杂志对应的CSS类名
     getJournalClass(journalName: string): string {
-      if (!journalName) return '';
-      
+      if (!journalName) return "";
+
       const journalLower = journalName.toLowerCase();
-      if (journalLower.includes('nature')) return 'journal-nature';
-      if (journalLower.includes('science')) return 'journal-science';
-      if (journalLower.includes('cell')) return 'journal-cell';
-      if (journalLower.includes('arxiv')) return 'journal-arxiv';
-      
-      return '';
-    }
-  }
+      if (journalLower.includes("nature")) return "journal-nature";
+      if (journalLower.includes("science")) return "journal-science";
+      if (journalLower.includes("cell")) return "journal-cell";
+      if (journalLower.includes("arxiv")) return "journal-arxiv";
+
+      return "";
+    },
+  },
 });
