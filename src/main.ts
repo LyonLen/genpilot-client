@@ -6,6 +6,7 @@ import 'element-plus/dist/index.css'
 import './style.css'
 import App from './App.vue'
 import router from './router/index'
+import { useUserStore } from './stores/userStore'
 
 const app = createApp(App)
 
@@ -14,8 +15,14 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component)
 }
 
-app.use(createPinia())
+// 创建并使用Pinia
+const pinia = createPinia()
+app.use(pinia)
 app.use(ElementPlus)
 app.use(router)
+
+// 全局初始化userStore，确保无论进入哪个页面都能获取用户状态
+const userStore = useUserStore(pinia)
+userStore.initializeUser()
 
 app.mount('#app')

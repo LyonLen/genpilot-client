@@ -3,11 +3,15 @@
     <!-- 侧边栏和会话列表区域 -->
     <div class="sidebar-section">
       <!-- 导航侧边栏 -->
-      <el-aside :width="isSidebarCollapse ? '64px' : '250px'" class="layout-aside" :class="{ 'sidebar-collapse': isSidebarCollapse }">
+      <el-aside
+        :width="isSidebarCollapse ? '64px' : '250px'"
+        class="layout-aside"
+        :class="{ 'sidebar-collapse': isSidebarCollapse }"
+      >
         <Sidebar :collapsed="isSidebarCollapse" />
       </el-aside>
     </div>
-    
+
     <!-- 主内容区域 -->
     <el-container class="main-container">
       <!-- 顶部导航栏 -->
@@ -24,24 +28,33 @@
           <!-- 会员信息 -->
           <div class="member-info">
             <span class="member-level">免费版</span>
-            <el-button type="primary" size="small" class="upgrade-btn">升级</el-button>
+            <el-button type="primary" size="small" class="upgrade-btn"
+              >升级</el-button
+            >
           </div>
-          
+
           <!-- 中英文切换按钮 -->
           <div class="language-switch" @click="toggleLanguage">
-            <div class="language-content" :class="{ 'en': currentLanguage === 'en' }">
-              <div class="switch-handle">{{ currentLanguage === 'en' ? 'EN' : '中' }}</div>
+            <div
+              class="language-content"
+              :class="{ en: currentLanguage === 'en' }"
+            >
+              <div class="switch-handle">
+                {{ currentLanguage === "en" ? "EN" : "中" }}
+              </div>
             </div>
           </div>
-          
+
           <el-dropdown>
             <span class="user-avatar">
-              <el-avatar :size="36">
+              <el-avatar :size="36" :src="userStore.user.avatar">
                 <el-icon><UserFilled /></el-icon>
               </el-avatar>
               <div class="user-info">
-                <span class="user-name">管理员</span>
-                <span class="user-title">高级研究员</span>
+                <span class="user-name">{{ userStore.user.username }}</span>
+                <span class="user-title">{{
+                  userStore.user.role === "user" ? "普通用户" : "游客"
+                }}</span>
               </div>
             </span>
             <template #dropdown>
@@ -67,13 +80,15 @@
           </el-dropdown>
         </div>
       </el-header>
-      
+
       <!-- 页面内容区域 -->
       <el-main class="layout-main">
         <!-- 渲染路由视图 -->
         <router-view v-slot="{ Component }">
           <transition name="fade" mode="out-in">
-            <keep-alive :include="['Dashboard', 'Users', 'Settings', 'Reports', 'Help']">
+            <keep-alive
+              :include="['Dashboard', 'Users', 'Settings', 'Reports', 'Help']"
+            >
               <component :is="Component" />
             </keep-alive>
           </transition>
@@ -84,73 +99,83 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { ref, computed, onMounted, onUnmounted } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { useUserStore } from "../../stores/userStore";
 
-import Sidebar from './Sidebar.vue'
-import { Menu, UserFilled, Setting, HelpFilled, SwitchButton } from '@element-plus/icons-vue'
+import Sidebar from "./Sidebar.vue";
+import {
+  Menu,
+  UserFilled,
+  Setting,
+  HelpFilled,
+  SwitchButton,
+} from "@element-plus/icons-vue";
+
+// 获取用户store
+const userStore = useUserStore();
 
 // 路由跳转
-const router = useRouter()
+const router = useRouter();
 const navigateTo = (path: string) => {
-  router.push(path)
-}
+  router.push(path);
+};
 
 // 获取当前路由
-const route = useRoute()
+const route = useRoute();
 
 // 侧边栏折叠状态
-const isSidebarCollapse = ref(false)
+const isSidebarCollapse = ref(false);
 
 // 根据路由获取当前页面标题
 const currentPageTitle = computed(() => {
-  return route.meta.title as string || 'GenPilot'
-})
+  return (route.meta.title as string) || "GenPilot";
+});
 
 // 切换侧边栏折叠状态
 const toggleSidebar = () => {
-  isSidebarCollapse.value = !isSidebarCollapse.value
+  isSidebarCollapse.value = !isSidebarCollapse.value;
   // 可以保存状态到本地存储，实现记住用户偏好
-  localStorage.setItem('sidebarCollapse', String(isSidebarCollapse.value))
-}
+  localStorage.setItem("sidebarCollapse", String(isSidebarCollapse.value));
+};
 
 // 当前语言状态
-const currentLanguage = ref(localStorage.getItem('appLanguage') || 'zh')
+const currentLanguage = ref(localStorage.getItem("appLanguage") || "zh");
 
 // 切换语言
 const toggleLanguage = () => {
-  const newLang = currentLanguage.value === 'zh' ? 'en' : 'zh'
-  currentLanguage.value = newLang
-  localStorage.setItem('appLanguage', newLang)
+  const newLang = currentLanguage.value === "zh" ? "en" : "zh";
+  currentLanguage.value = newLang;
+  localStorage.setItem("appLanguage", newLang);
   // 这里可以触发实际的语言切换逻辑
-  console.log(`切换到${newLang === 'zh' ? '中文' : '英文'}`)
-}
+  console.log(`切换到${newLang === "zh" ? "中文" : "英文"}`);
+};
 
 // 监听窗口大小变化，在小屏幕自动折叠侧边栏
 const handleResize = () => {
   if (window.innerWidth < 768 && !isSidebarCollapse.value) {
-    isSidebarCollapse.value = true
+    isSidebarCollapse.value = true;
   } else if (window.innerWidth >= 768 && isSidebarCollapse.value) {
     // 可以根据用户偏好决定是否在大屏幕自动展开
   }
-}
+};
 
 // 生命周期钩子
 onMounted(() => {
   // 从本地存储读取侧边栏状态
-  const savedCollapse = localStorage.getItem('sidebarCollapse')
+  const savedCollapse = localStorage.getItem("sidebarCollapse");
   if (savedCollapse !== null) {
-    isSidebarCollapse.value = savedCollapse === 'true'
+    isSidebarCollapse.value = savedCollapse === "true";
   }
-  
+
   // 监听窗口大小变化
-  window.addEventListener('resize', handleResize)
-})
+  window.addEventListener("resize", handleResize);
+});
 
 onUnmounted(() => {
   // 移除事件监听器
-  window.removeEventListener('resize', handleResize)
-})
+  window.removeEventListener("resize", handleResize);
+});
 </script>
 
 <style scoped>
@@ -433,25 +458,25 @@ onUnmounted(() => {
     display: flex;
     background-color: #2a3042;
   }
-  
+
   .layout-aside,
   .session-aside {
     transform: translateX(-100%);
     transition: transform 0.3s ease;
   }
-  
+
   .sidebar-section:not(.sidebar-collapse) .layout-aside {
     transform: translateX(0);
   }
-  
+
   .sidebar-section:not(.sidebar-collapse) .session-aside {
     transform: translateX(0);
   }
-  
+
   .main-container {
     width: 100%;
   }
-  
+
   .user-name {
     display: none;
   }
@@ -461,7 +486,7 @@ onUnmounted(() => {
   .layout-main {
     padding: 10px;
   }
-  
+
   .current-path {
     font-size: 14px;
   }
