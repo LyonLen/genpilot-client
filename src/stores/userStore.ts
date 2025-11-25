@@ -97,12 +97,14 @@ export const useUserStore = defineStore("user", {
           const msgMessage = new protoTypes.MsgReq();
           msgMessage.cmd = protoTypes.LoginReq.EnumCMD.CMD;
           msgMessage.userId = 10001;
+
           const reqBytes = protoTypes.LoginReq.encode(loginMessage).finish();
           const realReqBytes = reqBytes.slice(0, reqBytes.byteLength);
           msgMessage.reqBytes = realReqBytes;
 
           const msgBytes = protoTypes.MsgReq.encode(msgMessage).finish();
           const realMsgBytes = msgBytes.slice(0, msgBytes.byteLength);
+
           console.log("realMsgBytes ", realMsgBytes);
           axios
             .post(loginUrl, realMsgBytes, {
@@ -113,10 +115,10 @@ export const useUserStore = defineStore("user", {
               responseType: "arraybuffer", // 设置响应类型为ArrayBuffer以正确处理二进制protobuf数据
             })
             .then((res) => {
-              const loginRsp = protoTypes.LoginRsp.decode(
+              const msgRsp = protoTypes.MsgRsp.decode(
                 new Uint8Array(res.data as ArrayBuffer)
               );
-              console.log("loginRsp ", loginRsp);
+              console.log("msgRsp ", msgRsp);
             });
         }
       } catch (error) {
