@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>联网搜索</title>
+    <defs>
+        <linearGradient x1="9.43689571e-14%" y1="1.66533454e-14%" x2="99.1613855%" y2="99.1613855%" id="linearGradient-1">
+            <stop stop-color="#96EB69" offset="0%"></stop>
+            <stop stop-color="#52C41A" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="联网搜索" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-69">
+            <rect id="矩形" fill="url(#linearGradient-1)" x="0" y="0" width="24" height="24" rx="2.4"></rect>
+            <rect id="矩形" x="2.4" y="3" width="19.2" height="19.2"></rect>
+            <g id="编组-10" transform="translate(3.600000, 4.200000)" stroke="#FFFFFF" stroke-width="1.2">
+                <g id="编组-8">
+                    <circle id="椭圆形" cx="8.05981561" cy="8.05981561" r="6.6"></circle>
+                    <path d="M1.91487632,6.17339822 C-0.0736741992,6.61312221 -1.32745151,7.25580606 -1.32745151,7.97169877 C-1.32745151,9.29718217 2.97061489,10.3716988 8.27254849,10.3716988 C13.5744821,10.3716988 17.8725485,9.29718217 17.8725485,7.97169877 C17.8725485,7.27075254 16.6705776,6.63999015 14.7538065,6.20120424" id="路径" transform="translate(8.272548, 8.272548) rotate(-45.000000) translate(-8.272548, -8.272548) "></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

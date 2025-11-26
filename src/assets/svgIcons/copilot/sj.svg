@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>时间</title>
+    <g id="时间" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="calendar">
+            <path d="M0,0 L16,0 L16,16 L0,16 Z" id="calendar-(Background)"></path>
+            <path d="M6,3 L6,1.5 L5,1.5 L5,3 L3,3 C2.44771528,3 2,3.44771492 2,4 L2,13 C2,13.5522842 2.44771504,14 3,14 L13,14 C13.5522842,14 14,13.5522852 14,13 L14,4 C14,3.44771528 13.5522852,3 13,3 L11,3 L11,1.5 L10,1.5 L10,3 L6,3 Z M5,4 L3,4 L3,6 L13,6 L13,4 L11,4 L11,5 L10,5 L10,4 L6,4 L6,5 L5,5 L5,4 Z M3,13 L13,13 L13,7 L3,7 L3,13 Z" fill="#414855"></path>
+        </g>
+    </g>
+</svg>

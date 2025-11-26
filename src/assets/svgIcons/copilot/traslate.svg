@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>翻译</title>
+    <g id="翻译" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-100">
+            <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+            <g id="编组-99" transform="translate(2.000000, 2.000000)" stroke="#939CAB">
+                <g id="编组-64" transform="translate(5.996571, 5.725722)">
+                    <polyline id="路径-28" stroke-linejoin="round" points="0 6.27427842 2.68171009 -6.75290616e-15 2.95777742 -6.75290616e-15 5.57713637 6.27427842"></polyline>
+                    <line x1="1.11097629" y1="4.19349494" x2="4.6121955" y2="4.19349494" id="路径-29"></line>
+                </g>
+                <path d="M5.5066591,2.03725268 L6.0066591,4.25534359 L1,4.75534359 L0.5,2.53725268 L5.5066591,2.03725268 Z" id="矩形"></path>
+                <line x1="3.25332955" y1="0" x2="3.25332955" y2="7.43618183" id="路径-35"></line>
+                <path d="M6.99224168,0.615672647 L11.6303808,0.615672647 L11.6303808,4.35475498 M5.12292745,11.7699454 L0.476108077,11.7699454 L0.476108077,8.06294589" id="形状" stroke-linejoin="round"></path>
+            </g>
+        </g>
+    </g>
+</svg>

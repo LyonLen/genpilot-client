@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>发送</title>
+    <defs>
+        <linearGradient x1="4.16666667%" y1="3.72111003%" x2="97.1903483%" y2="96.6593424%" id="linearGradient-1">
+            <stop stop-color="#6DD6C8" offset="0%"></stop>
+            <stop stop-color="#19AA98" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="发送" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-79">
+            <path d="M16,0 C24.836556,-1.623249e-15 32,7.163444 32,16 C32,24.836556 24.836556,32 16,32 C7.163444,32 1.082166e-15,24.836556 0,16 C-1.082166e-15,7.163444 7.163444,1.623249e-15 16,0 Z" id="矩形" fill="url(#linearGradient-1)"></path>
+            <g id="编组-17" transform="translate(6.000000, 6.000000)">
+                <g id="编组-15"></g>
+                <g id="编组-16" transform="translate(1.785714, 2.500000)" stroke="#FFFFFF" stroke-width="1.4">
+                    <polygon id="路径-13" stroke-linejoin="round" points="15 -3.12254599e-14 -5.59552404e-13 7.8601529 12.5472683 13.4105911"></polygon>
+                    <polyline id="路径-14" points="14.7249674 0.267014731 5.85269439 10.4100317 7.00294795 14.7848219 9.41637143 12.1682603"></polyline>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

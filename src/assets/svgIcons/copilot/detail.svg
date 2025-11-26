@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>切片</title>
+    <g id="Copilot" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Copilot-文献助手02" transform="translate(-1133.000000, -568.000000)">
+            <g id="bulletpoint" transform="translate(1133.000000, 568.000000)">
+                <rect id="bulletpoint-(Background)" x="0" y="0" width="16" height="16"></rect>
+                <path d="M4.99988174,3 L4.99987984,4 L13.9998808,4.00002491 L13.9998808,3 L4.99988174,3 Z M2.00048828,3 L2.00048828,4 L3.49988079,4 L3.49988079,3 L2.00048828,3 Z M13.9998808,7.50008583 L13.9998808,8.50008583 L4.99987984,8.50006104 L4.99988174,7.50006104 L13.9998808,7.50008583 Z M3.49988079,7.50006104 L3.49988079,8.50006104 L2.00048828,8.50006104 L2.00048828,7.50006104 L3.49988079,7.50006104 Z M13.9998808,12.0000248 L13.9998808,13.0000248 L4.99987984,13.0000248 L4.99988174,12 L13.9998808,12.0000248 Z M3.49988079,12 L3.49988079,13.0000248 L2.00048828,13.0000248 L2.00048828,12 L3.49988079,12 Z" fill="currentColor"></path>
+            </g>
+        </g>
+    </g>
+</svg>

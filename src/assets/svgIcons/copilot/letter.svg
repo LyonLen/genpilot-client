@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 105</title>
+    <g id="Copilot" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Copilot-文章撰写编辑04" transform="translate(-489.000000, -594.000000)">
+            <g id="编组-105" transform="translate(489.000000, 594.000000)">
+                <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+                <g id="编组-104" transform="translate(1.000000, 1.000000)" stroke="#232332">
+                    <g id="编组-18">
+                        <circle id="椭圆形" cx="7" cy="7" r="6.5"></circle>
+                    </g>
+                    <g id="编组-103" transform="translate(4.349939, 3.255579)">
+                        <path d="M0,1.90433141 C0.344572686,0.634777135 1.24457269,0 2.7,0 C4.88314097,0 5.4,1.63928576 5.4,2.53736617 C5.4,3.13608644 5.4,4.75696438 5.4,7.4" id="路径-37"></path>
+                        <path d="M5.4,1.90433141 C5.15922103,2.47378834 4.62568185,2.85987764 3.79938244,3.0625993 C2.55993333,3.3666818 -0.266754449,3.4063592 0.0203391794,5.4777739 C0.307432808,7.5491886 3.13307728,6.97236073 4.01847698,6.45210873 C4.60874345,6.10527406 5.06925112,5.67058281 5.4,5.14803498" id="路径-38"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

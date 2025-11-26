@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="12.853549px" height="11.4586382px" viewBox="0 0 12.853549 11.4586382" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>order-ascending</title>
+    <g id="Copilot" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="order-ascending" transform="translate(6.000000, 5.500020) scale(1, -1) translate(-6.000000, -5.500020) translate(-2.000000, -2.499980)">
+            <path d="M0,0 L16,0 L16,16 L0,16 Z" id="order-ascending-(Background)"></path>
+            <path d="M12,3.70712328 L14.1464424,5.8535707 L14.853549,5.14646435 L11.9047661,2.19767812 C11.5708866,1.86379775 11,2.10026139 11,2.57244462 L10.9999895,13.50002 L11.9999895,13.50002 L12,3.70712328 Z M2,13.50002 L2,12.50002 L9.5,12.5000191 L9.5,13.50002 L2,13.50002 Z M9.5,8.50001812 L9.5,7.50001812 L2,7.5000186 L2,8.5000186 L9.5,8.50001812 Z M2,3.50001895 L2,2.50001892 L9.5,2.50001821 L9.5,3.50001824 L2,3.50001895 Z" fill="currentColor"></path>
+        </g>
+    </g>
+</svg>

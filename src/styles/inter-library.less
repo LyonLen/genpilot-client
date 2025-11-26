@@ -1,0 +1,230 @@
+.nodata_box{
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 4px 4px 0px 0px;
+  border: 1px solid #EBEDF0;
+  height: 100%;
+  width: 100%;
+  img{
+    width: 161px;
+  }
+  .mid_text{
+    margin: 24px 0px;
+    font-weight: 400;
+    font-size: 14px;
+    color: #939CAB;
+    text-align: center;
+  }
+}
+.table_footer{
+    margin-top: 8px;
+    .footer-text{
+        text-align: center;
+        width: 100%;
+        line-height: 12px;
+        font-size: 12px;
+    }
+}
+.disFlex(){
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.host_box{
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  .top_action{
+    min-height: 40px;
+    text-align: right;
+    position: absolute;
+    right: 0px;
+    top: -49px;
+    z-index: 1111;
+  }
+}
+.list_box{
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 4px 4px 0px 0px;
+
+  background: #FFFFFF;
+  .disFlex();
+  gap:0px;
+  .item_box{
+    .disFlex();
+    border-bottom: 1px solid #EBEDF0;
+    padding: 12px 0px;
+    gap:16px;
+    position: relative;
+    .item_lable{
+      font-weight: bold;
+      color: #2a3746;
+    }
+
+    .item_box_3,.item_box_4{
+      display: flex;
+      position: relative;
+      .nowarp{
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .speed_span{
+        white-space: nowrap;
+        position: absolute;
+        right: 0px;
+        background: transparent;
+        bottom: 0px;
+        color: var(--el-color-primary);
+        cursor: pointer;
+      }
+    }
+    .item_box_4{
+      display: block;
+      align-items: center;
+      font-weight: 400;
+      font-size: 12px;
+      color: #414855;
+      line-height: 16px;
+      .speed_span{
+        display: inline-block;
+        margin-left: 8px;
+        cursor: pointer;
+      }
+      .no_wrap_span{
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        word-break: break-word;
+        text-align: justify;
+      }
+      .overTwoLine{
+        &::after{
+          background: #ffffff;
+          width: 150px;
+          content: "......";
+          position: absolute;
+          height: 20px;
+          right: 0px;
+          top: 24px;
+        }
+      }
+    }
+    .item_box_5{
+      display: flex;
+      .item_box_5_2{
+        cursor: pointer;
+        font-size: 12px;
+        color: #939CAB;
+        height: 16px;
+        line-height: 16px;
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        gap: 2px;
+        span{
+          display: inline-flex;
+          align-items: center;
+          height: 20px;
+        }
+        img{
+          margin-right: 4px;
+        }
+        &:hover{
+          color: var(--el-color-primary);
+          .svg-icon{
+            color: var(--el-color-primary)!important;
+          }
+        }
+      }
+    }
+    &.show_hover:hover{
+      .no_wrap_span{
+        color: var(--el-color-primary)!important;
+      }
+      border-radius: 4px 4px 0px 0px;
+      .item_box_1 .title_box{
+        color: var(--el-color-primary)!important;
+      }
+    }
+    .el-divider--horizontal{
+      margin: 0px;
+      border-color: #EBEDF0;
+      position: absolute;
+      bottom: 0px;
+    }
+  }
+
+}
+.title_action{
+  font-weight: 400;
+  font-size: 12px;
+  color: #414855;
+  line-height: 16px;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  min-height: 16px;
+  div{
+    gap: 2px;
+    display: flex;
+    align-items: center;
+    min-height: 16px;
+  }
+  span{
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    img{
+      width: 16px;
+      height: 16px;
+    }
+  }
+  .item_box_2{
+    :deep(.el-space){
+      display: flex;
+      font-size: 12px;
+      color: #414855;
+      .el-divider--vertical{
+        margin: 0px;
+        border-left: 1px solid #414855;
+      }
+      .el-space__item{
+        line-height: 14px;
+      }
+    }
+  }
+}
+
+.item_box_1{
+  a, a span{
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--el-color-primary);
+  }
+  span{
+    font-weight: 500;
+    font-size: 16px;
+    color: #232332;
+  }
+
+}
+:deep(.el-button){
+  span{
+    display: flex;
+    gap: 2px;
+  }
+}
+

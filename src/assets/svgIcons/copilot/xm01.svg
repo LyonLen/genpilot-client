@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>项目01</title>
+    <g id="项目01" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-55">
+            <g id="编组-42备份-4">
+                <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+            </g>
+            <g id="编组-54" transform="translate(3.000000, 1.000000)" stroke="#232332">
+                <line x1="2.43426496" y1="7.4894104" x2="8.43426505" y2="7.4894104" id="路径-20"></line>
+                <line x1="2.43426496" y1="10.4894104" x2="8.43426505" y2="10.4894104" id="路径-20"></line>
+                <line x1="2.43267805" y1="4.5" x2="5.43267809" y2="4.5" id="路径-20"></line>
+                <path d="M6.40097289,0.5 L10.36775,4.56823086 L10.5,13 L1,13.5 L0.5,1 L6.40097289,0.5 Z" id="矩形"></path>
+                <polyline id="路径-21" points="6.50720215 0.816162109 6.50720215 4.51660156 10.0449219 4.51068115"></polyline>
+            </g>
+        </g>
+    </g>
+</svg>

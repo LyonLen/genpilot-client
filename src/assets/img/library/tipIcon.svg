@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>详情</title>
+    <g id="详情" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-21备份-2">
+            <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+            <g id="编组-19" transform="translate(1.000000, 1.000000)" stroke="#414855">
+                <circle id="椭圆形" cx="7" cy="7" r="6.5"></circle>
+                <line x1="7" y1="5.00964355" x2="7" y2="11.0096436" id="路径-3"></line>
+                <line x1="7" y1="3.00964355" x2="7" y2="4.00964355" id="路径-3"></line>
+            </g>
+        </g>
+    </g>
+</svg>

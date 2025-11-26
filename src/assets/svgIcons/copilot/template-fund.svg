@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="110px" height="146px" viewBox="0 0 110 146" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 117</title>
+    <g id="Copilot-1230" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Copilot-文章撰写01" transform="translate(-735.000000, -163.000000)">
+            <g id="编组-117" transform="translate(736.000000, 164.000000)">
+                <rect id="矩形" stroke="#EBEDF0" fill="#FFFFFF" x="3.5" y="-0.5" width="105" height="141" rx="6"></rect>
+                <g id="编组-116" transform="translate(0.000000, 4.000000)">
+                    <rect id="矩形" stroke="#EBEDF0" fill="#FFFFFF" x="-0.5" y="-0.5" width="105" height="141" rx="4"></rect>
+                    <g id="编组-115" transform="translate(12.000000, 66.000000)">
+                        <g id="编组-114">
+                            <path d="M27,0 L77,0 C78.6568542,-3.04359188e-16 80,1.34314575 80,3 C80,4.65685425 78.6568542,6 77,6 L27,6 C25.3431458,6 24,4.65685425 24,3 C24,1.34314575 25.3431458,3.04359188e-16 27,0 Z" id="矩形" fill="#EBEDF0"></path>
+                            <rect id="矩形" fill="#D1E9FF" x="0" y="0" width="20" height="6" rx="3"></rect>
+                            <path d="M3,14 L77,14 C78.6568542,14 80,15.3431458 80,17 C80,18.6568542 78.6568542,20 77,20 L3,20 C1.34314575,20 2.02906125e-16,18.6568542 0,17 C-2.02906125e-16,15.3431458 1.34314575,14 3,14 Z" id="矩形" fill="#EBEDF0"></path>
+                        </g>
+                        <g id="编组-114" transform="translate(0.000000, 28.000000)">
+                            <path d="M27,0 L77,0 C78.6568542,-3.04359188e-16 80,1.34314575 80,3 C80,4.65685425 78.6568542,6 77,6 L27,6 C25.3431458,6 24,4.65685425 24,3 C24,1.34314575 25.3431458,3.04359188e-16 27,0 Z" id="矩形" fill="#EBEDF0"></path>
+                            <rect id="矩形" fill="#D1E9FF" x="0" y="0" width="20" height="6" rx="3"></rect>
+                            <path d="M3,14 L77,14 C78.6568542,14 80,15.3431458 80,17 C80,18.6568542 78.6568542,20 77,20 L3,20 C1.34314575,20 2.02906125e-16,18.6568542 0,17 C-2.02906125e-16,15.3431458 1.34314575,14 3,14 Z" id="矩形" fill="#EBEDF0"></path>
+                        </g>
+                        <path d="M3,56 L77,56 C78.6568542,56 80,57.3431458 80,59 C80,60.6568542 78.6568542,62 77,62 L3,62 C1.34314575,62 2.02906125e-16,60.6568542 0,59 C-2.02906125e-16,57.3431458 1.34314575,56 3,56 Z" id="矩形" fill="#EBEDF0"></path>
+                    </g>
+                    <!-- <text id="国家自然青年-科学基金" font-family="PingFangSC-Semibold, PingFang SC" font-size="12" font-weight="500" fill="#232332" fill-opacity="0.9">
+                        <tspan x="16" y="25">国家自然青年</tspan>
+                        <tspan x="28" y="42">科学基金 </tspan>
+                    </text> -->
+                    <line x1="12" y1="54.5" x2="92" y2="54.5" id="路径-15" stroke="#EBEDF0"></line>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

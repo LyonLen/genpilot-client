@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Deep researcher</title>
+    <defs>
+        <linearGradient x1="4.16666667%" y1="3.72111003%" x2="97.1903483%" y2="96.6593424%" id="linearGradient-1">
+            <stop stop-color="#FFE100" offset="0%"></stop>
+            <stop stop-color="#FFBE00" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Deep-researcher" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-45">
+            <g id="编组-69" fill="url(#linearGradient-1)">
+                <rect id="矩形" x="0" y="0" width="24" height="24" rx="2.4"></rect>
+            </g>
+            <g id="编组-30" transform="translate(5.000000, 5.000000)">
+                <polyline id="路径" stroke="#FFFFFF" stroke-width="1.2" points="7.23556631 14.6099518 0 14.6099518 0 2.66453526e-14 14.6099518 2.66453526e-14 14.6099518 7.58203595"></polyline>
+                <path d="M2.87683556,5.81594697 C3.13045181,4.24793245 3.96123375,3.46392519 5.36918137,3.46392519 C7.48110281,3.46392519 7.79845897,5.20282874 7.79845897,5.81594697 C7.79845897,6.4290652 7.12687279,7.28873215 6.39455319,7.59149278 C5.6622336,7.89425341 5.36726357,8.70469877 5.36822247,9.59470304" id="路径-4" stroke="#FFFFFF" stroke-width="1.2"></path>
+                <path d="M5.18293184,12.8138753 C5.79619055,12.8138753 6.29333496,12.3167308 6.29333496,11.7034721 C6.29333496,11.0902134 5.79619055,10.593069 5.18293184,10.593069 C4.56967312,10.593069 4.07252871,11.0902134 4.07252871,11.7034721 C4.07252871,12.3167308 4.56967312,12.8138753 5.18293184,12.8138753 Z" id="椭圆形" fill="#FFFFFF"></path>
+                <line x1="8.59156018" y1="9.46051364" x2="15" y2="9.46051364" id="路径-6" stroke="#FFFFFF" stroke-width="1.2"></line>
+                <line x1="8.59156018" y1="12.0271268" x2="15" y2="12.0271268" id="路径-6" stroke="#FFFFFF" stroke-width="1.2"></line>
+                <line x1="8.59156018" y1="14.59374" x2="15" y2="14.59374" id="路径-6" stroke="#FFFFFF" stroke-width="1.2"></line>
+            </g>
+        </g>
+    </g>
+</svg>

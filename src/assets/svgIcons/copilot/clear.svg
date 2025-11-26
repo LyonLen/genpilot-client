@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>切片</title>
+    <g id="项目-数据管理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="公共库-文件01" transform="translate(-1304.000000, -184.000000)">
+            <g id="编组-21备份-2" transform="translate(208.000000, 176.000000)">
+                <g id="编组-11" transform="translate(248.000000, 0.000000)">
+                    <g id="编组-30" transform="translate(800.000000, 0.000000)">
+                        <g id="编组-63" transform="translate(40.000000, 0.000000)">
+                            <g id="clear" transform="translate(8.000000, 8.000000)">
+                                <path d="M0,0 L16,0 L16,16 L0,16 Z" id="clear-(Background)"></path>
+                                <path d="M7,4 L9,4 L9,2 L7,2 L7,4 Z M10,2 L10,4 L13,4 C13.5523,4 14,4.44772 14,5 L14,7 C14,7.50427 13.6267,7.92137 13.1414,7.99007 L13.8369,12.8586 C13.923,13.461 13.4555,14 12.847,14 L3.15301,14 C2.54446,14 2.077,13.461 2.16306,12.8586 L2.85856,7.99007 C2.37326,7.92137 2,7.50427 2,7 L2,5 C2,4.44772 2.44772,4 3,4 L6,4 L6,2 C6,1.44772 6.44772,1 7,1 L9,1 C9.55228,1 10,1.44772 10,2 Z M12.1327,7 L13,7 L13,5 L9,5 L7,5 L3,5 L3,7 L3.8673,7 L12.1327,7 Z M12.1327,8 L3.8673,8 L3.15301,13 L5,13 L5,11 L6,11 L6,13 L7.5,13 L7.5,11 L8.5,11 L8.5,13 L10,13 L10,11 L11,11 L11,13 L12.847,13 L12.1327,8 Z" fill="currentColor" fill-rule="nonzero"></path>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

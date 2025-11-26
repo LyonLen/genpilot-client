@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>智能写作01</title>
+    <g id="智能写作01" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.800000012">
+        <g id="编组-25">
+            <g id="编组-23备份">
+                <polygon id="矩形" points="-2.25216438e-14 1.88899189e-14 16 1.88899189e-14 16 16 -2.25216438e-14 16"></polygon>
+                <g id="编组-85" transform="translate(2.005188, 2.003082)" stroke="#FFFFFF" stroke-width="1.04">
+                    <path d="M10.96,0.52 L11.48,10.96 L1.03999996,11.48 L0.52,1.03999996 L10.96,0.52 Z" id="矩形"></path>
+                </g>
+            </g>
+            <polygon id="矩形" stroke="#FFFFFF" stroke-width="1.05333333" transform="translate(7.877755, 7.647361) rotate(45.000000) translate(-7.877755, -7.647361) " points="6.83030375 5.00148369 8.94141486 5.00148369 8.94141486 9.22370592 7.87188337 10.2932374 6.81409438 9.23768185"></polygon>
+            <line x1="5.00805664" y1="11.5139771" x2="11.0080566" y2="11.5139771" id="路径-16" stroke="#FFFFFF" stroke-width="1.05333333"></line>
+        </g>
+    </g>
+</svg>

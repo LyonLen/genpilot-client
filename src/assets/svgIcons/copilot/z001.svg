@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>赞 001</title>
+    <g id="赞-001" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="thumb-up">
+            <path d="M0,0 L16,0 L16,16 L0,16 Z" id="thumb-up-(Background)"></path>
+            <path d="M13.219223,6 C13.8697948,6 14.3471527,6.61138868 14.1893663,7.24253559 L12.6893654,13.2425356 C12.5780745,13.6877031 12.178091,14 11.719223,14 L3,14 C2.44771528,14 2,13.5522842 2,13 L2,8 C2,7.44771528 2.44771528,7 3,7 L5,7 L7,2 L9,2 C9.55228472,2 10,2.44771528 10,3 L10,6 L13.219223,6 Z M6,13 L11.719223,13 L13.219224,7 L9,7 L9,3 L7.67703295,3 L6,7.19258261 L6,13 Z M3,8 L3,13 L5,13 L5,8 L3,8 Z" fill="#939CAB"></path>
+        </g>
+    </g>
+</svg>

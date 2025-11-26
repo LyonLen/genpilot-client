@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>文献库提问</title>
+    <g id="文献库提问" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-50">
+            <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+            <g id="编组-49" transform="translate(1.000000, 1.000000)">
+                <circle id="椭圆形" fill="#FFFFFF" cx="6.74390244" cy="11.097561" r="1"></circle>
+                <circle id="椭圆形" stroke="#FFFFFF" cx="7" cy="7" r="6.5"></circle>
+                <path d="M4.57128311,5.38651034 C4.61466074,3.78962422 5.42423304,2.99118116 7,2.99118116 C8.68034847,2.99118116 9.11918231,4.2973871 9.11918231,5.38651034 C9.11918231,6.27518221 8.13443216,6.92772247 7.27902296,7.63453339 C6.91709879,7.93358554 6.75935536,8.47982975 6.80579268,9.27326601" id="路径-7" stroke="#FFFFFF"></path>
+            </g>
+        </g>
+    </g>
+</svg>

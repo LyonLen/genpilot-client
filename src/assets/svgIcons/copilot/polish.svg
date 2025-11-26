@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 116</title>
+    <g id="Copilot-1230" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Copilot-智能编辑03" transform="translate(-714.000000, -336.000000)">
+            <g id="编组-116" transform="translate(714.000000, 336.000000)">
+                <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+                <g id="编组-115" transform="translate(2.000000, 2.316162)" stroke="currentColor">
+                    <g id="编组-114" transform="translate(0.000000, 3.683838)">
+                        <line x1="4.94743135e-15" y1="0.5" x2="5.25" y2="0.5" id="路径-30"></line>
+                        <line x1="6.59657514e-15" y1="3.5" x2="7" y2="3.5" id="路径-30"></line>
+                    </g>
+                    <g id="编组-114" transform="translate(0.000000, 0.683838)">
+                        <line x1="6.59657514e-15" y1="0.5" x2="7" y2="0.5" id="路径-30"></line>
+                        <line x1="4.94743135e-15" y1="9.5" x2="5.25" y2="9.5" id="路径-30"></line>
+                    </g>
+                    <line x1="9.01013184" y1="5.68383789" x2="11.9763184" y2="5.67832947" id="路径-47"></line>
+                    <line x1="8.1126709" y1="3.54284668" x2="11.6488647" y2="4.20991363e-15" id="路径-48"></line>
+                    <line x1="8.12002563" y1="11.3566589" x2="11.6562195" y2="7.81381226" id="路径-48" transform="translate(9.888123, 9.585236) scale(1, -1) translate(-9.888123, -9.585236) "></line>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

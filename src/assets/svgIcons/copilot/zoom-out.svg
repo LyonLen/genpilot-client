@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="11px" height="11px" viewBox="0 0 11 11" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 129</title>
+    <g id="Copilot" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Copilot-智能分析05" transform="translate(-1322.516357, -220.520752)">
+            <g id="编组-129" transform="translate(1320.000000, 218.000000)">
+                <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+                <g id="编组-128" transform="translate(3.016357, 3.020752)" stroke="#000000">
+                    <g id="编组-127">
+                        <g id="编组-124">
+                            <line x1="0" y1="0" x2="3.98299638" y2="3.97816792" id="路径-49"></line>
+                            <polyline id="路径-50" stroke-opacity="0.85" points="2.98083574 2.50258563e-16 7.74830902e-17 2.50258563e-16 0 2.99468287"></polyline>
+                        </g>
+                        <g id="编组-126" transform="translate(6.017004, 0.000000)">
+                            <g id="编组-124" transform="translate(1.991498, 1.989084) scale(-1, 1) translate(-1.991498, -1.989084) ">
+                                <line x1="0" y1="0" x2="3.98299638" y2="3.97816792" id="路径-49"></line>
+                                <polyline id="路径-50" stroke-opacity="0.85" points="2.98083574 2.50258563e-16 7.74830902e-17 2.50258563e-16 0 2.99468287"></polyline>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="编组-127" transform="translate(5.000000, 8.010916) scale(1, -1) translate(-5.000000, -8.010916) translate(0.000000, 6.021832)">
+                        <g id="编组-124">
+                            <line x1="0" y1="0" x2="3.98299638" y2="3.97816792" id="路径-49"></line>
+                            <polyline id="路径-50" stroke-opacity="0.85" points="2.98083574 2.50258563e-16 7.74830902e-17 2.50258563e-16 0 2.99468287"></polyline>
+                        </g>
+                        <g id="编组-126" transform="translate(6.017004, 0.000000)">
+                            <g id="编组-124" transform="translate(1.991498, 1.989084) scale(-1, 1) translate(-1.991498, -1.989084) ">
+                                <line x1="0" y1="0" x2="3.98299638" y2="3.97816792" id="路径-49"></line>
+                                <polyline id="路径-50" stroke-opacity="0.85" points="2.98083574 2.50258563e-16 7.74830902e-17 2.50258563e-16 0 2.99468287"></polyline>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

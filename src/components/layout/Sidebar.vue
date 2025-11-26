@@ -49,22 +49,30 @@
     <div class="function-section">
       <div class="function-header">知识库</div>
       <div class="custom-menu">
-        <div class="menu-item">
+        <router-link
+          to="/literature"
+          class="menu-item"
+          :class="{ active: activeMenu === '/literature' }"
+        >
           <div class="menu-content">
             <div class="menu-title">
               <el-icon><Collection /></el-icon>
               <span v-if="!collapsed">我的文献</span>
             </div>
           </div>
-        </div>
-        <div class="menu-item">
+        </router-link>
+        <router-link
+          to="/article/writing"
+          class="menu-item"
+          :class="{ active: activeMenu === '/article' }"
+        >
           <div class="menu-content">
             <div class="menu-title">
               <el-icon><EditPen /></el-icon>
               <span v-if="!collapsed">我的创作</span>
             </div>
           </div>
-        </div>
+        </router-link>
       </div>
     </div>
     <!-- 会话列表 -->
@@ -128,7 +136,7 @@ import { computed, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import { useSessionStore } from "../../stores/sessionStore";
 
-defineProps<{
+const props = defineProps<{
   collapsed: boolean;
 }>();
 

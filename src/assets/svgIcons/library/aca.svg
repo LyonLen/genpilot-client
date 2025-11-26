@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>学术搜索</title>
+    <g id="学术搜索" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-51备份">
+            <g id="编组-42备份-5">
+                <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+            </g>
+            <g id="编组-44" transform="translate(1.000000, 2.000000)" stroke="#232332">
+                <polygon id="路径-41" stroke-linejoin="round" points="0 3.24224105 7.07233015 1.37408789e-16 14 3.24224105 7.07233015 6.22222222"></polygon>
+                <polyline id="路径-42" stroke-linecap="round" stroke-linejoin="round" points="2.47357178 4.45285373 2.47357178 9.99651421 7.14112951 12.0525174 11.5136108 9.99651421 11.5136108 4.45285373"></polyline>
+                <line x1="13.5174561" y1="3.58850098" x2="13.5174561" y2="8.47503662" id="路径-43" stroke-linecap="round"></line>
+            </g>
+        </g>
+    </g>
+</svg>

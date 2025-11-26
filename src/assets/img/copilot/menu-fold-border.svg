@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 8</title>
+    <g id="Copilot" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Copilot-全屏03" transform="translate(-120.000000, -120.000000)">
+            <g id="编组-8" transform="translate(136.000000, 136.000000) scale(-1, 1) translate(-136.000000, -136.000000) translate(120.000000, 120.000000)">
+                <g id="编组-54" stroke="#BEC4CD">
+                    <rect id="矩形" x="0.5" y="0.5" width="31" height="31" rx="2"></rect>
+                </g>
+                <g id="menu-unfold" transform="translate(8.000000, 8.000000)">
+                    <path d="M0,0 L16,0 L16,16 L0,16 Z" id="menu-unfold-(Background)"></path>
+                    <path d="M2.00115022,12 L2,13 L13.9993925,13.0138044 L14.0005436,12.0138044 L2.00115022,12 Z M2.00057555,7.5 L2.00057546,8.5 L8.49996805,8.5 L8.49996805,7.5 L2.00057555,7.5 Z M2.00115101,3 L2,4 L13.9993935,4.01380455 L14.0005436,3.01380453 L2.00115101,3 Z M10.0333014,7.60693312 L13.1999683,5.23193359 C13.5295868,4.98472023 13.9999685,5.2199111 13.9999685,5.63193369 L13.9999676,10.3819342 C13.9999676,10.7939568 13.5295858,11.0291471 13.1999674,10.7819338 L10.0333014,8.40693331 C9.76663446,8.20693302 9.76663446,7.8069334 10.0333014,7.60693312 Z" fill="#232332"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>列表选中</title>
+    <g id="列表选中" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="check" transform="translate(0.000000, -0.000001)">
+            <path d="M6.99382175e-07,6.99382177e-07 L16.0000007,6.99382177e-07 L16.0000007,16.0000007 L6.99382175e-07,16.0000007 L6.99382175e-07,6.99382177e-07 Z" id="Rectangle-4117" transform="translate(8.000001, 8.000001) rotate(-179.999995) translate(-8.000001, -8.000001) "></path>
+            <polygon id="Rectangle-4403-(Stroke)" fill="#0FA091" points="12.6563488 3.69885438 13.5755879 4.61809335 6.43368655 11.7599925 1.97432351 7.30063117 2.8935623 6.38139202 6.43368655 9.92151519"></polygon>
+        </g>
+    </g>
+</svg>

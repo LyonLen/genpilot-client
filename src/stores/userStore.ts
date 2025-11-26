@@ -1,7 +1,6 @@
 import { defineStore } from "pinia";
 import { ElMessage } from "element-plus";
-import axios from "axios";
-import { API_ENDPOINTS, buildApiUrl } from "../config/apiConfig";
+import { userService } from "../services";
 import * as protoTypes from "../types/proto/static/bundle";
 
 // 默认用户数据（游客模式）
@@ -88,37 +87,20 @@ export const useUserStore = defineStore("user", {
         if (storedUser) {
           return JSON.parse(storedUser);
         } else {
-          const loginUrl = buildApiUrl(API_ENDPOINTS.USER.LOGIN);
-          // 使用正确的字段名user_id，与proto文件定义一致
-          const req = { userId: 10001 } as protoTypes.ILoginReq;
-          // 创建并编码protobuf消息
-          const loginMessage = new protoTypes.LoginReq(req);
-
-          const msgMessage = new protoTypes.MsgReq();
-          msgMessage.cmd = protoTypes.LoginReq.EnumCMD.CMD;
-          msgMessage.userId = 10001;
-
-          const reqBytes = protoTypes.LoginReq.encode(loginMessage).finish();
-          const realReqBytes = reqBytes.slice(0, reqBytes.byteLength);
-          msgMessage.reqBytes = realReqBytes;
-
-          const msgBytes = protoTypes.MsgReq.encode(msgMessage).finish();
-          const realMsgBytes = msgBytes.slice(0, msgBytes.byteLength);
-
-          console.log("realMsgBytes ", realMsgBytes);
-          axios
-            .post(loginUrl, realMsgBytes, {
-              headers: {
-                "Content-Type": "application/x-protobuf",
-                Accept: "application/x-protobuf",
-              },
-              responseType: "arraybuffer", // 设置响应类型为ArrayBuffer以正确处理二进制protobuf数据
+          // 使用 userService 发送登录请求（示例）
+          // 注意：这里只是示例，实际使用时应该根据业务逻辑决定是否自动登录
+          userService
+            .login(10001)
+            .then((response) => {
+              if (response.ret === 0) {
+                console.log("登录成功，响应:", response.data);
+                // 这里可以根据响应数据更新用户信息
+              } else {
+                console.error("登录失败，返回码:", response.ret);
+              }
             })
-            .then((res) => {
-              const msgRsp = protoTypes.MsgRsp.decode(
-                new Uint8Array(res.data as ArrayBuffer)
-              );
-              console.log("msgRsp ", msgRsp);
+            .catch((error) => {
+              console.error("登录请求失败:", error);
             });
         }
       } catch (error) {
@@ -140,23 +122,34 @@ export const useUserStore = defineStore("user", {
     async login(email: string, password: string) {
       this.loading = true;
       try {
-        // TODO: 未来将通过API进行登录验证
-        // 暂时使用模拟数据
-        const mockUser: protoTypes.IUserDBInfo = {
-          userId: 10001,
-          baseInfo: {
-            username: "测试用户",
-            email: email,
-            role: 0,
-          },
-        };
+        // 使用 userService 发送登录请求
+        // 注意：这里假设 userId 可以从 email/password 获取，实际应该根据后端API设计调整
+        const userId = 10001; // TODO: 根据实际业务逻辑获取userId
+        
+        const response = await userService.login(userId);
+        
+        if (response.ret === 0) {
+          // 登录成功，根据响应数据创建用户信息
+          // 注意：这里需要根据实际的 LoginRsp 响应结构调整
+          const mockUser: protoTypes.IUserDBInfo = {
+            userId: userId,
+            baseInfo: {
+              username: "测试用户",
+              email: email,
+              role: 0,
+            },
+          };
 
-        this.currentUser = mockUser;
-        this.isAuthenticated = true;
-        this.saveUserToStorage(mockUser);
+          this.currentUser = mockUser;
+          this.isAuthenticated = true;
+          this.saveUserToStorage(mockUser);
 
-        ElMessage.success("登录成功");
-        return true;
+          ElMessage.success("登录成功");
+          return true;
+        } else {
+          ElMessage.error(`登录失败，返回码: ${response.ret}`);
+          return false;
+        }
       } catch (error) {
         console.error("登录失败:", error);
         ElMessage.error("登录失败，请检查邮箱和密码");

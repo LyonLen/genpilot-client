@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>引用</title>
+    <g id="引用" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组">
+            <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+            <path d="M10.4981968,7.45141695 C10.5122433,7.80508881 9.86071087,10.1105467 8.42589445,11.2486769 C7.04666253,12.3427162 4.89042904,12.486583 4.498419,12.486583 L4.498419,10.5754622 C6.61711855,10.5754622 7.498419,8.71336186 7.498419,7.48658303 L4.498419,7.48658303 L4.498419,2.48658303 L10.4981968,2.48658303 L10.4981968,7.45141695 Z" id="路径" stroke="#939CAB" fill-rule="nonzero" transform="translate(7.498419, 7.486583) scale(-1, -1) translate(-7.498419, -7.486583) "></path>
+            <g id="路径-6" transform="translate(4.498419, 2.486583)"></g>
+        </g>
+    </g>
+</svg>

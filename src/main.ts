@@ -3,10 +3,12 @@ import { createPinia } from 'pinia'
 import ElementPlus from 'element-plus'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import 'element-plus/dist/index.css'
+import 'virtual:uno.css'
 import './style.css'
 import App from './App.vue'
 import router from './router/index'
 import { useUserStore } from './stores/userStore'
+import i18n from './locales'
 
 const app = createApp(App)
 
@@ -18,6 +20,7 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 // 创建并使用Pinia
 const pinia = createPinia()
 app.use(pinia)
+app.use(i18n)
 app.use(ElementPlus)
 app.use(router)
 

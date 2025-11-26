@@ -5,6 +5,7 @@ import type { RouteRecordRaw } from "vue-router";
 import MainPage from "../views/mainpage/MainPage.vue";
 const Settings = () => import("../views/settings/Settings.vue");
 const Help = () => import("../views/help/Help.vue");
+const MyLiterature = () => import("../views/literature/MyLiterature.vue");
 
 // 定义路由记录
 const routes: Array<RouteRecordRaw> = [
@@ -43,6 +44,47 @@ const routes: Array<RouteRecordRaw> = [
       icon: "HelpFilled",
       keepAlive: true,
     },
+  },
+  {
+    path: "/literature",
+    name: "MyLiterature",
+    component: MyLiterature,
+    meta: {
+      title: "我的文献",
+      icon: "Collection",
+      keepAlive: true,
+    },
+  },
+  {
+    path: "/article",
+    name: "Article",
+    component: () => import("../views/article/article-writing.vue"),
+    redirect: "/article/writing",
+    meta: {
+      title: "我的创作",
+      icon: "EditPen",
+      keepAlive: true,
+    },
+    children: [
+      {
+        path: "writing",
+        name: "ArticleWriting",
+        component: () => import("../views/article/article-writing.vue"),
+        meta: {
+          title: "写作",
+          keepAlive: true,
+        },
+      },
+      {
+        path: "review",
+        name: "ArticleReview",
+        component: () => import("../views/article/article-writing.vue"),
+        meta: {
+          title: "审稿",
+          keepAlive: true,
+        },
+      },
+    ],
   },
   {
     path: "/:pathMatch(.*)*",

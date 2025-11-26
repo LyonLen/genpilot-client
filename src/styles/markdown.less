@@ -1,0 +1,314 @@
+:deep(.code-header) {
+  height: 48px;
+  color: #414855;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ebedf0;
+  border-radius: 4px 4px 0 0;
+  padding: 16px;
+
+  .action {
+    display: flex;
+  }
+
+  .code-copy {
+    font-size: 14px;
+    color: #939cab;
+    cursor: pointer;
+    user-select: none;
+    align-items: center;
+    display: flex;
+
+    &:hover {
+      color: var(--el-color-primary);
+
+      &::before {
+        background: var(--el-color-primary);
+      }
+    }
+
+    &::before {
+      display: block;
+      content: "";
+      width: 16px;
+      height: 16px;
+      background: #939cab;
+      margin-right: 4px;
+    }
+  }
+
+  .code-copy::before {
+    mask-image: url("@/assets/svgIcons/copilot/copy.svg");
+    -webkit-mask-image: url("@/assets/svgIcons/copilot/copy.svg");
+  }
+}
+
+:deep(.hljs) {
+  background: #f3f5f7;
+  border-radius: 0 0 4px 4px;
+}
+
+:deep(blockquote) {
+  color: #939cab;
+  border-left: 2px solid #bec4cd;
+  padding-left: 8px;
+  margin-left: 0;
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+
+// 折叠展开detail标签自定义样式
+:deep(details) {
+
+  &.step-detail {
+    &:not(:last-child) {
+      margin-bottom: 8px;
+    }
+
+    color: unset;
+
+    p {
+      font-size: unset;
+    }
+
+    summary {
+      color: unset;
+
+      .step-title {
+        height: 28px;
+        line-height: 28px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: calc(100% - 32px);
+        margin-left: 8px;
+      }
+
+      &::before {
+        display: block;
+        content: "";
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        overflow: visible;
+        mask-image: unset;
+        -webkit-mask-image: unset;
+        border-radius: 50%;
+        background-color: #2EC5B1 !important;
+      }
+
+      &::after {
+        position: absolute;
+        right: 0;
+        display: block;
+        content: "";
+        flex-shrink: 0;
+        overflow: visible;
+        mask-image: url("@/assets/svgIcons/copilot/chevron-right.svg");
+        -webkit-mask-image: url("@/assets/svgIcons/copilot/chevron-right.svg");
+        width: 16px;
+        height: 16px;
+        background-color: #939CAB !important;
+      }
+    }
+  }
+
+  color: #939cab;
+  position: relative;
+
+  &:not(.step-detail)[open]::before {
+    content: "";
+    position: absolute;
+    border-left: 2px solid #ebedf0;
+    height: calc(100% - 28px);
+    left: 0;
+    top: 28px;
+  }
+
+  &.step-detail:not(:last-of-type)::before {
+    content: "";
+    position: absolute;
+    border-left: 1px solid #ebedf0;
+    height: calc(100% + 12px);
+    left: -4.5px;
+    top: 12px;
+  }
+
+  &.step-detail[open] summary::after {
+    transform: rotate(90deg);
+  }
+
+  &.step-detail:last-of-type[open]::before {
+    content: "";
+    position: absolute;
+    border-left: 1px solid #ebedf0;
+    height: calc(100% - 16px);
+    left: -4.5px;
+    top: 12px;
+  }
+
+  .doc-source {
+    margin-top: 16px;
+    ol,
+    ul {
+      padding-inline-start: 0px !important;
+    }
+    &>ol,
+    &>ul {
+      padding-inline-start: 32px !important;
+      list-style: disc;
+
+      &>li {
+        color: #BEC4CD;
+
+        &:hover {
+          color: var(--el-color-primary);
+        }
+      }
+    }
+  }
+
+  ol,
+  ul {
+    padding-inline-start: 32px !important;
+  }
+
+  p {
+    font-size: 13px;
+  }
+
+  &>*:not(summary) {
+    padding-left: 16px;
+  }
+
+  &:not(&.step-detail)[open] summary::before {
+    transform: rotate(0);
+  }
+
+  &[open] summary::before  {
+    transform: translateY(-1px);
+  }
+
+
+  summary {
+    color: #939cab;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    user-select: none;
+    transform: translateX(-7px);
+    position: relative;
+
+    &.thinking {
+      &::before {
+        display: flexbox;
+        content: "";
+        width: 12px;
+        height: 12px;
+        transform: translateX(-2.5px);
+        background-color: #326AFB;
+        mask-image: url("@/assets/svgIcons/chat/light.svg");
+        -webkit-mask-image: url("@/assets/svgIcons/chat/light.svg");
+        animation: blink 1s infinite alternate;
+
+        @keyframes blink {
+          0% {
+            opacity: 1;
+          }
+
+          100% {
+            opacity: 0.2;
+          }
+        }
+      }
+    }
+
+
+    &::before {
+      display: block;
+      content: "";
+      width: 16px;
+      height: 16px;
+      background-color: #939cab;
+      mask-image: url("@/assets/svgIcons/copilot/caret-bottom.svg");
+      -webkit-mask-image: url("@/assets/svgIcons/copilot/caret-bottom.svg");
+      transform: rotate(-90deg);
+    }
+
+    &:hover {
+      color: var(--el-color-primary);
+
+      &::before {
+        background-color: var(--el-color-primary);
+      }
+    }
+  }
+}
+
+:deep(table) {
+  border-collapse: separate;
+  width: 100%;
+  border-spacing: 0;
+  border: 1px solid #ebedf0;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow-x: auto;
+
+  th,
+  td {
+    padding: 8px;
+    vertical-align: middle;
+    text-align: left;
+    max-width: 448px;
+    white-space: normal;
+    box-sizing: border-box;
+  }
+
+  /* 为表头添加样式 */
+  th {
+    background-color: #F3F5F7;
+    color: #939CAB;
+    font-weight: normal;
+
+    &:first-child {
+      padding-left: 24px;
+    }
+
+  }
+
+  /* 为单元格添加样式 */
+  td {
+    white-space: pre-wrap;
+    /* 保留空白符序列 */
+    word-break: break-word;
+    /* 长单词自动换行 */
+    border-top: 1px solid #EBEDF0;
+
+    &:first-child {
+      padding-left: 24px;
+    }
+  }
+}
+
+:deep(img) {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 16px 0;
+}
+
+:deep(.md-steps) {
+  border-left: 1px solid #EBEDF0;
+}
+
+:deep(a) {
+  color: #414855;
+  text-decoration: underline;
+
+  &:hover {
+    color: var(--el-color-primary);
+  }
+}
+

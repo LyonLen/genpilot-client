@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>切片</title>
+    <g id="Copilot" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Copilot-折叠01" transform="translate(-1364.000000, -54.000000)">
+            <g id="close" transform="translate(1364.000000, 54.000000)">
+                <path d="M20,0 L20,20 L0,20 L0,0 L20,0 Z" id="矩形" opacity="0.600000024"></path>
+                <polygon id="Vector-(Stroke)" fill-opacity="0.9" fill="#000000" points="5.00605583 6.15515202 6.15510434 5.00610352 9.99999762 8.85099709 13.8448906 5.00610352 14.9939394 6.15515202 11.1490458 10.0000453 14.9939394 13.8449383 13.8448906 14.9939871 9.99999762 11.1490935 6.15510434 14.9939871 5.00605583 13.8449383 8.85094941 10.0000453"></polygon>
+            </g>
+        </g>
+    </g>
+</svg>

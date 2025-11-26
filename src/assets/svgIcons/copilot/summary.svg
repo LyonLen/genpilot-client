@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 98</title>
+    <g id="Copilot" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Copilot-文章撰写编辑04" transform="translate(-489.000000, -427.000000)">
+            <g id="编组-49" transform="translate(489.000000, 427.000000)">
+                <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+                <g id="编组-47" transform="translate(3.000000, 1.000000)" stroke="#232332">
+                    <g id="编组-74" transform="translate(6.033661, 8.500000)">
+                        <g id="编组-52">
+                            <line x1="0" y1="0.5" x2="3.96017456" y2="0.5" id="路径-30"></line>
+                        </g>
+                        <g id="编组-52" transform="translate(0.000000, 2.000000)">
+                            <line x1="0" y1="0.5" x2="3.96017456" y2="0.5" id="路径-30"></line>
+                            <line x1="0" y1="2.5" x2="3.96017456" y2="2.5" id="路径-30"></line>
+                        </g>
+                    </g>
+                    <path d="M4.93455146,13 L0.909090909,13 C0.407013864,13 0,12.5842644 0,12.0714286 L0,0.928571429 C0,0.415735589 0.407013864,0 0.909090909,0 L5.30667392,0 C5.56072445,0 5.80318477,0.108583153 5.97531029,0.299441336 L9.24715312,3.92736361 C9.40177372,4.09881179 9.48760766,4.32338944 9.48760766,4.5564937 L9.48760766,7" id="路径" stroke-linejoin="round"></path>
+                    <polyline id="路径-21" points="5.02823153 0.323913574 5.02823153 4.02435303 9.56595126 4.01843262"></polyline>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -19,7 +19,14 @@ export const API_ENDPOINTS = {
   // 用户相关API
   USER: {
     LOGIN: '/login',
-    LOGOUT: '/logout'
+    LOGOUT: '/logout',
+    GET_USER_INFO: '/user/info',
+  },
+  // 聊天相关API
+  CHAT: {
+    SEND_MESSAGE: '/chat/send',
+    GET_HISTORY: '/chat/history',
+    GET_SESSIONS: '/chat/sessions',
   },
   // 其他模块的API端点可以在这里继续添加
 };

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="6px" height="10px" viewBox="0 0 6 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>引用</title>
+    <g id="引用" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.100000001">
+        <path d="M5.99977781,4.96483391 C6.01382435,5.31850578 5.36229187,7.62396367 3.92747545,8.76209388 C2.54824353,9.85613314 0.392010048,10 0,10 L0,8.08887921 C2.11869956,8.08887921 3,6.22677883 3,5 L0,5 L0,0 L5.99977781,0 L5.99977781,4.96483391 Z" id="路径" fill="#0FA091" fill-rule="nonzero" transform="translate(3.000000, 5.000000) scale(-1, -1) translate(-3.000000, -5.000000) "></path>
+    </g>
+</svg>

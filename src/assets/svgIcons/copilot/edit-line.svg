@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>切片</title>
+    <g id="Copilot" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Copilot-文章撰写编辑04" transform="translate(-489.000000, -387.000000)">
+            <g id="edit-1" transform="translate(489.000000, 387.000000)">
+                <path d="M0,0 L16,0 L16,16 L0,16 Z" id="edit-1-(Background)"></path>
+                <path d="M10.8887663,1.70710683 L11.5958738,1 L14.8392525,4.24337864 L14.1321449,4.95048523 L10.8887663,1.70710683 Z M2.35900185,13.8333912 C2.14908578,13.8753738 1.96400901,13.690299 2.00599267,13.480382 L2.72858489,9.8674202 L10.0261869,2.56981814 L13.2695656,5.81319714 L5.97196341,13.1107988 L2.35900185,13.8333912 Z M10.0261869,3.98403144 L3.64978623,10.3604326 L3.19249487,12.6468887 L5.47895122,12.1895971 L11.8553524,5.81319714 L10.0261869,3.98403144 Z M11,11 L11,12 L15,12 L15,11 L11,11 Z M8.5,13 L8.5,14 L15,14 L15,13 L8.5,13 Z" fill="currentColor"></path>
+            </g>
+        </g>
+    </g>
+</svg>

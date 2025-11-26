@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>AI对话</title>
+    <g id="AI对话" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-94" transform="translate(-1.000000, 0.000000)">
+            <polygon id="矩形备份-4" points="1 2.83348784e-14 25 2.83348784e-14 25 24 1 24"></polygon>
+            <g id="编组-93">
+                <ellipse id="椭圆形" stroke="currentColor" stroke-width="1.6" cx="13" cy="11.6484804" rx="5.02424018" ry="10.8484804"></ellipse>
+                <path d="M13,3.41060513e-13 C16.216639,3.41060513e-13 18.8242402,5.2152023 18.8242402,11.6484804 C18.8242402,18.0817584 16.216639,23.2969607 13,23.2969607 C9.78336097,23.2969607 7.17575982,18.0817584 7.17575982,11.6484804 C7.17575982,5.2152023 9.78336097,3.41060513e-13 13,3.41060513e-13 Z M13,1.6 C10.9685001,1.6 8.77575982,5.98548065 8.77575982,11.6484804 C8.77575982,17.3114801 10.9685001,21.6969607 13,21.6969607 C15.0314999,21.6969607 17.2242402,17.3114801 17.2242402,11.6484804 C17.2242402,5.98548065 15.0314999,1.6 13,1.6 Z" id="椭圆形" fill="currentColor" fill-rule="nonzero" transform="translate(13.000000, 11.648480) rotate(60.000000) translate(-13.000000, -11.648480) "></path>
+                <ellipse id="椭圆形" stroke="currentColor" stroke-width="1.6" transform="translate(13.000000, 11.648480) scale(-1, 1) rotate(60.000000) translate(-13.000000, -11.648480) " cx="13" cy="11.6484804" rx="5.02424018" ry="10.8484804"></ellipse>
+            </g>
+        </g>
+    </g>
+</svg>

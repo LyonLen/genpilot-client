@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>智能问答旧</title>
+    <g id="智能问答旧" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.8">
+        <g id="编组-39">
+            <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+            <g id="编组-38" transform="translate(1.000000, 1.000000)">
+                <g id="编组-37" stroke="#FFFFFF">
+                    <path d="M7,0.5 C8.79492544,0.5 10.4199254,1.22753728 11.5961941,2.40380592 C12.7724627,3.58007456 13.5,5.20507456 13.5,7 C13.5,8.84063179 12.7349468,10.5025807 11.5054644,11.6851765 L11.5054644,13 L7,13.5 C5.20507456,13.5 3.58007456,12.7724627 2.40380592,11.5961941 C1.22753728,10.4199254 0.5,8.79492544 0.5,7 C0.5,5.20507456 1.22753728,3.58007456 2.40380592,2.40380592 C3.58007456,1.22753728 5.20507456,0.5 7,0.5 Z" id="椭圆形"></path>
+                </g>
+                <rect id="矩形" fill="#FFFFFF" x="4" y="5" width="6" height="1"></rect>
+                <rect id="矩形" fill="#FFFFFF" x="4" y="8" width="6" height="1"></rect>
+            </g>
+        </g>
+    </g>
+</svg>

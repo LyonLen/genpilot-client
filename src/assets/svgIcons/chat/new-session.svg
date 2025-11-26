@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>新会话</title>
+    <g id="新会话" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-165">
+            <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+            <g id="编组-164" transform="translate(2.554688, 2.049683)" stroke="#0FA091">
+                <g id="编组-163" transform="translate(6.486084, 0.000000)">
+                    <line x1="-3.58699335e-14" y1="2.44073486" x2="4.96081543" y2="2.44073486" id="路径-70"></line>
+                    <line x1="0.0452957153" y1="2.4332962" x2="4.91370392" y2="2.435112" id="路径-70" transform="translate(2.479500, 2.434204) rotate(90.000000) translate(-2.479500, -2.434204) "></line>
+                </g>
+                <path d="M5.4666748,2.49328613 L1,2.49328613 C0.44771525,2.49328613 -1.78657678e-16,2.94100138 0,3.49328613 L0,11.8910522 L0,11.8910522 L2.48400879,9.40704346 L9.93334961,9.40704346 C10.4856344,9.40704346 10.9333496,8.95932821 10.9333496,8.40704346 L10.9333496,3.98388672 L10.9333496,3.98388672" id="路径-71"></path>
+            </g>
+        </g>
+    </g>
+</svg>

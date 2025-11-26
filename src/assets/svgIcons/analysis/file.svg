@@ -1,0 +1,12 @@
+<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4.07568 6.36694H8.57568" stroke="#BEC4CD"/>
+<path d="M4.07568 6.36694H8.57568" stroke="black" stroke-opacity="0.2"/>
+<path d="M4.07568 8.61694H8.57568" stroke="#BEC4CD"/>
+<path d="M4.07568 8.61694H8.57568" stroke="black" stroke-opacity="0.2"/>
+<path d="M4.07446 4.125H6.32446" stroke="#BEC4CD"/>
+<path d="M4.07446 4.125H6.32446" stroke="black" stroke-opacity="0.2"/>
+<path d="M3.25 1.25H6.94141C7.08094 1.25008 7.214 1.30855 7.30859 1.41113L9.86816 4.18945C9.95297 4.28172 10 4.40299 10 4.52832V10.25C10 10.5261 9.77614 10.75 9.5 10.75H3.25C2.97386 10.75 2.75 10.5261 2.75 10.25V1.75C2.75 1.47386 2.97386 1.25 3.25 1.25Z" stroke="#BEC4CD" stroke-linejoin="round"/>
+<path d="M3.25 1.25H6.94141C7.08094 1.25008 7.214 1.30855 7.30859 1.41113L9.86816 4.18945C9.95297 4.28172 10 4.40299 10 4.52832V10.25C10 10.5261 9.77614 10.75 9.5 10.75H3.25C2.97386 10.75 2.75 10.5261 2.75 10.25V1.75C2.75 1.47386 2.97386 1.25 3.25 1.25Z" stroke="black" stroke-opacity="0.2" stroke-linejoin="round"/>
+<path d="M7.13037 1.36206V4.13739L9.78366 4.13295" stroke="#BEC4CD"/>
+<path d="M7.13037 1.36206V4.13739L9.78366 4.13295" stroke="black" stroke-opacity="0.2"/>
+</svg>

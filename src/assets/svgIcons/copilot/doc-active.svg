@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>文献知识库 02</title>
+    <g id="文献知识库-02" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-23备份">
+            <polygon id="矩形" points="-2.25216438e-14 1.88899189e-14 16 1.88899189e-14 16 16 -2.25216438e-14 16"></polygon>
+            <g id="编组-85" transform="translate(2.005188, 2.003082)">
+                <path d="M1.03999996,0 L10.96,0 C11.5343762,0 12,0.465623843 12,1.03999996 L12,10.96 C12,11.5343762 11.5343762,12 10.96,12 L1.03999996,12 C0.465623843,12 2.22044605e-16,11.5343762 0,10.96 L0,1.03999996 C0,0.465623843 0.465623843,0 1.03999996,0 Z" id="矩形" fill="#FFFFFF"></path>
+                <polygon id="矩形" fill="#2EC5B1" points="1.99778578 1 6 1 6 6.99273682 3.99889289 5.32542928 1.99778578 6.99273682"></polygon>
+            </g>
+        </g>
+    </g>
+</svg>

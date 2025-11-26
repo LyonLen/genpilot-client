@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="14px" height="14px" viewBox="0 0 14 14" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>info-circle</title>
+    <g id="icon" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g transform="translate(-437.000000, -301.000000)" id="info-circle">
+            <g transform="translate(436.000000, 300.000000)">
+                <path d="M0,0 L16,0 L16,16 L0,16 Z" id="info-circle-(Background)"></path>
+                <path d="M7.50561523,6.5 L8.50561523,6.5 L8.50561523,11.9997559 L7.50561523,11.9997559 L7.50561523,6.5 Z M7.39990234,4 L7.39990234,5.19995117 L8.59985352,5.19995117 L8.59985352,4 L7.39990234,4 Z M8,15 C11.8659668,15 15,11.8659668 15,8 C15,4.1340332 11.8659668,1 8,1 C4.1340332,1 1,4.1340332 1,8 C1,11.8659668 4.1340332,15 8,15 Z M8,14 C11.3137207,14 14,11.3137207 14,8 C14,4.6862793 11.3137207,2 8,2 C4.6862793,2 2,4.6862793 2,8 C2,11.3137207 4.6862793,14 8,14 Z" fill="currentColor"></path>
+            </g>
+        </g>
+    </g>
+</svg>
